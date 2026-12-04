@@ -359,7 +359,7 @@ details summary{cursor:pointer;font-weight:800;padding:4px}
 button.card.form-card{border:0;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit}
 .chooser{position:fixed;inset:0;z-index:30}
 .chooser .backdrop{position:absolute;inset:0;background:rgba(17,18,20,.38)}
-.chooser .sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 16px calc(20px + var(--sab));display:flex;flex-direction:column;gap:14px;animation:up .22s ease-out}
+.chooser .sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:min(88%, calc(100% - var(--tg-top,0px) - 12px));overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 16px calc(20px + var(--sab));display:flex;flex-direction:column;gap:14px;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.chooser .sheetbox{animation:none}}
 .chooser .grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
@@ -1119,8 +1119,10 @@ function chooseForm(mode, step2){
   el.querySelector("[data-x]").onclick=closeChooser;
   /* Android: keep the sheet above the keyboard and the field in sight */
   const vv=window.visualViewport;
+  /* iOS moves the sheet above the keyboard by itself — lifting it again pushed it to the top, under Telegram's Close / ••• buttons */
   const lift=()=>{ if(!el.isConnected){ if(vv) vv.removeEventListener("resize",lift); return; }
-    const kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0; box.style.bottom=kb+"px"; box.style.maxHeight=kb?`calc(${vv.height}px - 12px)`:""; };
+    if(!ANDROID) return;
+    const kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0; box.style.bottom=kb+"px"; box.style.maxHeight=kb?`calc(${vv.height}px - 12px - var(--tg-top,0px))`:""; };
   if(vv) vv.addEventListener("resize",lift);
   $("#nfTitle").addEventListener("focus",()=>setTimeout(()=>{ lift(); const f=$("#nfForm"); if(f) f.scrollIntoView({block:"end"}); },320));
   if(step2) firstReceipt(nf?nf.title:"");
