@@ -48,7 +48,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .langbtn .chev{width:14px;height:14px;color:var(--muted)}
 .roundbtn{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .roundbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.roundbtn .sun,html.mono .roundbtn .moon{display:none}html.mono .roundbtn .sun{display:block}
+#monoBtn{position:relative}
+#monoBtn svg{position:absolute;left:50%;top:50%;margin:-10px 0 0 -10px;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+#monoBtn .sun,html.mono #monoBtn .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+html.mono #monoBtn .sun{opacity:1;transform:none}
+/* smooth theme switch: circular reveal from the button (View Transitions) */
+html.theming *,html.theming *::before,html.theming *::after{transition:none!important}
+html.theming #monoBtn svg{transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s ease!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+/* fallback when View Transitions aren't supported: soft cross-fade of colours */
+html.themefade *,html.themefade *::before,html.themefade *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease!important}
+html.themefade #monoBtn svg{transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s ease!important}
+@media (prefers-reduced-motion:reduce){#monoBtn svg{transition:none}}
 .langbtn:active,.roundbtn:active{transform:scale(.94)}
 .chopt .langok{width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--on-black);display:flex;align-items:center;justify-content:center;flex:none}.chopt .langok svg{width:16px;height:16px}
 .chopt .langcode{font-weight:800;font-size:13px;color:var(--muted)}
@@ -161,7 +173,7 @@ html.typing .dock{display:none}
 /* fields */
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:8px;padding:0 4px}
-input[type=text],input[type=number],input[type=date],select,textarea{font-size:16px;width:100%;border:2px solid transparent;background:var(--tile);border-radius:var(--r-md);padding:14px 16px;min-height:54px;font-weight:700;appearance:none;-webkit-appearance:none}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{font-size:16px;width:100%;border:2px solid transparent;background:var(--tile);border-radius:var(--r-md);padding:14px 16px;min-height:54px;font-weight:700;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
 textarea{min-height:92px;resize:vertical}
 .low input,.low select{border-color:#F2C46B;background:var(--warn-soft)}
@@ -347,7 +359,7 @@ details summary{cursor:pointer;font-weight:800;padding:4px}
 button.card.form-card{border:0;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit}
 .chooser{position:fixed;inset:0;z-index:30}
 .chooser .backdrop{position:absolute;inset:0;background:rgba(17,18,20,.38)}
-.chooser .sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 16px calc(20px + var(--sab));display:flex;flex-direction:column;gap:14px;animation:up .22s ease-out}
+.chooser .sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:min(88%, calc(100% - var(--tg-top,0px) - 12px));overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 16px calc(20px + var(--sab));display:flex;flex-direction:column;gap:14px;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.chooser .sheetbox{animation:none}}
 .chooser .grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center}
@@ -396,6 +408,28 @@ button.card.form-card{border:0;text-align:left;cursor:pointer;width:100%;font:in
 @keyframes lateIn{from{opacity:0;transform:translateY(6px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
 @media (prefers-reduced-motion:reduce){.latebox{animation:none}}
 .gdim{position:absolute;inset:0;background:rgba(0,0,0,.1);pointer-events:none;opacity:0}
+/* web version */
+html.web main{max-width:720px}
+html.web .top{max-width:752px;margin:0 auto}
+html.web .dock .pillbar{max-width:688px}
+.note[hidden]{display:none}
+.au-wrap{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.au-card{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+.au-card h2{margin:4px 0 0;font-size:22px;font-weight:800}
+.au-brand{display:flex;align-items:center;gap:12px}
+.au-brand b{display:block;font-size:16px;font-weight:800}
+.au-logo{width:44px;height:44px;border-radius:14px;background:var(--black);color:var(--on-black);display:flex;align-items:center;justify-content:center;flex:none}
+.au-logo svg{width:22px;height:22px}
+.au-check{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
+.au-check input{width:20px;height:20px;accent-color:var(--black)}
+.au-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.linkbtn{border:0;background:none;padding:4px 2px;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.au-foot{max-width:440px;text-align:center;font-weight:700;display:flex;gap:6px;align-items:flex-start;justify-content:center}
+.dlbox{display:flex;flex-direction:column;gap:10px;width:100%}
+.dropov{position:fixed;inset:0;z-index:60;background:rgba(17,18,20,.55);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.dropov[hidden]{display:none}
+.dropov div{background:var(--card);color:var(--ink);border-radius:28px;padding:34px 44px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:18px;border:3px dashed var(--line)}
+.dropov svg{width:40px;height:40px}
 </style>
 </head>
 <body>
@@ -419,7 +453,7 @@ button.card.form-card{border:0;text-align:left;cursor:pointer;width:100%;font:in
 <script>
 /* ===================== CONFIG ===================== */
 // Paste your Apps Script Web App URL here after deployment (see SETUP.md).
-const APP_VERSION = "2026-11-23";   // change on every release: open copies of the app update themselves
+const APP_VERSION = "2026-12-05";   // change on every release: open copies of the app update themselves
 const CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbx_L1cDtJ2NodEm2vqIFcig9fc5l1qz4YVxHVPr7i2wTNoiEGETq2egNM-0MHox5JDCzA/exec" };
 
 const LISTS = {"currencies": ["US Dollar (USD)", "Euro (EUR)", "Yen (JPY)", "Pound Sterling (GBP)", "Yuan Renminbi (CNY)", "Australian Dollar (AUD)", "Canadian Dollar (CAD)", "Swiss Franc (CHF)", "Hong Kong Dollar (HKD)", "Singapore Dollar (SGD)", "ADB Unit of Account (XUA)", "Afghani (AFN)", "Algerian Dinar (DZD)", "Argentine Peso (ARS)", "Armenian Dram (AMD)", "Aruban Florin (AWG)", "Azerbaijan Manat (AZN)", "Bahamian Dollar (BSD)", "Bahraini Dinar (BHD)", "Baht (THB)", "Balboa (PAB)", "Barbados Dollar (BBD)", "Belarusian Ruble (BYN)", "Belize Dollar (BZD)", "Bermudian Dollar (BMD)", "Bolivar (VED)", "Bolivar (VEF)", "Boliviano (BOB)", "Brazilian Real (BRL)", "Brunei Dollar (BND)", "Burundi Franc (BIF)", "Cabo Verde Escudo (CVE)", "Caribbean Guilder (XCG)", "Cayman Islands Dollar (KYD)", "CFA Franc BCEAO (XOF)", "CFA Franc BEAC (XAF)", "CFP Franc (XPF)", "Chilean Peso (CLP)", "Colombian Peso (COP)", "Comorian Franc (KMF)", "Congolese Franc (CDF)", "Convertible Mark (BAM)", "Costa Rican Colon (CRC)", "Czech Koruna (CZK)", "Córdoba Oro (NIO)", "Dalasi (GMD)", "Danish Krone (DKK)", "Denar (MKD)", "Djibouti Franc (DJF)", "Dobra (STN)", "Dominican Peso (DOP)", "Dong (VND)", "East Caribbean Dollar (XCD)", "Egyptian Pound (EGP)", "El Salvador Colon (SVC)", "Ethiopian Birr (ETB)", "Falkland Islands Pound (FKP)", "Fiji Dollar (FJD)", "Forint (HUF)", "Ghana Cedi (GHS)", "Gibraltar Pound (GIP)", "Gourde (HTG)", "Guarani (PYG)", "Guinea Franc (GNF)", "Guyana Dollar (GYD)", "Hryvnia (UAH)", "Iceland Krona (ISK)", "Indian Rupee (INR)", "Iraqi Dinar (IQD)", "Jamaican Dollar (JMD)", "Jordanian Dinar (JOD)", "Kenyan Shilling (KES)", "Kina (PGK)", "Kip (LAK)", "Kuwaiti Dinar (KWD)", "Kwacha (MWK)", "Kwanza (AOA)", "Kyat (MMK)", "Lari (GEL)", "Lebanese Pound (LBP)", "Lek (ALL)", "Lempira (HNL)", "Leone (SLE)", "Liberian Dollar (LRD)", "Libyan Dinar (LYD)", "Lilangeni (SZL)", "Loti (LSL)", "Malagasy Ariary (MGA)", "Malaysian Ringgit (MYR)", "Mauritius Rupee (MUR)", "Mexican Peso (MXN)", "Mexican UDI (MXV)", "Moldovan Leu (MDL)", "Moroccan Dirham (MAD)", "Mozambique Metical (MZN)", "Mvdol (BOV)", "Naira (NGN)", "Nakfa (ERN)", "Namibia Dollar (NAD)", "Nepalese Rupee (NPR)", "New Israeli Sheqel (ILS)", "New Taiwan Dollar (TWD)", "New Zealand Dollar (NZD)", "Ngultrum (BTN)", "Norwegian Krone (NOK)", "Nuevo Sol (PEN)", "Omani Rial (OMR)", "Ouguiya (MRU)", "Pakistan Rupee (PKR)", "Pataca (MOP)", "Pa'anga (TOP)", "Peso Convertible (CUC)", "Peso Uruguayo (UYU)", "Philippine Peso (PHP)", "Pula (BWP)", "Qatari Rial (QAR)", "Quetzal (GTQ)", "Rand (ZAR)", "Riel (KHR)", "Romanian Leu (RON)", "Rufiyaa (MVR)", "Rupiah (IDR)", "Rwanda Franc (RWF)", "Saint Helena Pound (SHP)", "Saudi Riyal (SAR)", "SDR (XDR)", "Serbian Dinar (RSD)", "Seychelles Rupee (SCR)", "Solomon Islands Dollar (SBD)", "Som (KGS)", "Somali Shilling (SOS)", "Somoni (TJS)", "South Sudanese Pound (SSP)", "Sri Lanka Rupee (LKR)", "Sucre (XSU)", "Sudanese Pound (SDG)", "Surinam Dollar (SRD)", "Swedish Krona (SEK)", "Syrian Pound (SYP)", "Taka (BDT)", "Tala (WST)", "Tanzanian Shilling (TZS)", "Tenge (KZT)", "Trinidad and Tobago Dollar (TTD)", "Tugrik (MNT)", "Tunisian Dinar (TND)", "Turkish Lira (TRY)", "Turkmenistan New Manat (TMT)", "UAE Dirham (AED)", "Uganda Shilling (UGX)", "Unidad de Fomento (CLF)", "Unidad de Valor Real (COU)", "Uruguay Peso en Unidades Indexadas (UYI)", "Uzbekistan Sum (UZS)", "Vatu (VUV)", "WIR Euro (CHE)", "WIR Franc (CHW)", "Won (KRW)", "Yemeni Rial (YER)", "Zambian Kwacha (ZMW)", "Zimbabwe Dollar (ZWL)", "Zloty (PLN)"], "programs": ["EAP - East Asia/Pacific", "EUR - Europe", "LAC - Latin America/Caribbean", "MENA - Middle East/North Africa", "NA - North America", "SA - South Asia", "SSA - Sub-Saharan Africa", "TRN - Translation", "AF - Afghanistan", "AX - Åland Islands", "AL - Albania", "DZ - Algeria", "AS - American Samoa", "AD - Andorra", "AO - Angola", "AI - Anguilla", "AQ - Antarctica", "AG - Antigua and Barbuda", "AR - Argentina", "AM - Armenia", "AW - Aruba", "AU - Australia", "AT - Austria", "AZ - Azerbaijan", "BS - Bahamas", "BH - Bahrain", "BD - Bangladesh", "BB - Barbados", "BY - Belarus", "BE - Belgium", "BZ - Belize", "BJ - Benin", "BM - Bermuda", "BT - Bhutan", "BO - Bolivia (Plurinational State of)", "BQ - Bonaire, Sint Eustatius and Saba", "BA - Bosnia and Herzegovina", "BW - Botswana", "BV - Bouvet Island", "BR - Brazil", "IO - British Indian Ocean Territory", "BN - Brunei Darussalam", "BG - Bulgaria", "BF - Burkina Faso", "BI - Burundi", "CV - Cabo Verde", "KH - Cambodia", "CM - Cameroon", "CA - Canada", "IC - Canary Islands", "KY - Cayman Islands", "CF - Central African Republic", "EA - Ceuta and Melilla", "TD - Chad", "CL - Chile", "CN - China", "CX - Christmas Island", "CC - Cocos (Keeling) Islands", "CO - Colombia", "KM - Comoros", "CG - Congo", "CD - Congo (the Democratic Republic of the)", "CK - Cook Islands", "CR - Costa Rica", "CI - Côte d'Ivoire", "HR - Croatia", "CU - Cuba", "CW - Curacao", "CY - Cyprus", "CZ - Czechia", "DK - Denmark", "DJ - Djibouti", "DM - Dominica", "DO - Dominican Republic", "EC - Ecuador", "EG - Egypt", "SV - El Salvador", "ENG - England", "GQ - Equatorial Guinea", "ER - Eritrea", "EE - Estonia", "SZ - Eswatini", "ET - Ethiopia", "FK - Falkland Islands (Malvinas)", "FO - Faroe Islands", "FJ - Fiji", "FI - Finland", "FR - France", "GF - French Guiana", "PF - French Polynesia", "TF - French Southern Territories", "GA - Gabon", "GM - Gambia", "GE - Georgia", "DE - Germany", "GH - Ghana", "GI - Gibraltar", "GR - Greece", "GL - Greenland", "GD - Grenada", "GP - Guadeloupe", "GU - Guam", "GT - Guatemala", "GG - Guernsey", "GN - Guinea", "GW - Guinea-Bissau", "GY - Guyana", "HT - Haiti", "HM - Heard Island and McDonald Islands", "VA - Holy See", "HN - Honduras", "HK - Hong Kong", "HU - Hungary", "IS - Iceland", "IN - India", "ID - Indonesia", "IR - Iran (Islamic Republic of)", "IQ - Iraq", "IE - Ireland", "IM - Isle of Man", "IL - Israel", "IT - Italy", "JM - Jamaica", "JP - Japan", "JE - Jersey", "JO - Jordan", "KZ - Kazakhstan", "KE - Kenya", "KI - Kiribati", "KP - Korea (the Democratic People's Republic of)", "KR - Korea (the Republic of)", "XK - Kosovo", "KW - Kuwait", "KG - Kyrgyzstan", "LA - Lao, People's Democratic Republic", "LV - Latvia", "LB - Lebanon", "LS - Lesotho", "LR - Liberia", "LY - Libya", "LI - Liechtenstein", "LT - Lithuania", "LU - Luxembourg", "MO - Macao", "MG - Madagascar", "MW - Malawi", "MY - Malaysia", "MV - Maldives", "ML - Mali", "MT - Malta", "MH - Marshall Islands", "MQ - Martinique", "MR - Mauritania", "MU - Mauritius", "YT - Mayotte", "MX - Mexico", "FM - Micronesia (Federated States of)", "MD - Moldova (the Republic of)", "MC - Monaco", "MN - Mongolia", "ME - Montenegro", "MS - Montserrat", "MA - Morocco", "MZ - Mozambique", "MM - Myanmar", "NA - Namibia", "NR - Nauru", "NP - Nepal", "NL - Netherlands", "NC - New Caledonia", "NZ - New Zealand", "NI - Nicaragua", "NE - Niger", "NG - Nigeria", "NU - Niue", "NF - Norfolk Island", "NIR - Northern Ireland", "MP - Northern Mariana Islands", "MK - North Macedonia", "NO - Norway", "OM - Oman", "PK - Pakistan", "PW - Palau", "PS - Palestine (State of)", "PA - Panama", "PG - Papua New Guinea", "PY - Paraguay", "PE - Peru", "PH - Philippines", "PN - Pitcairn", "PL - Poland", "PT - Portugal", "PR - Puerto Rico", "QA - Qatar", "RE - Réunion", "RO - Romania", "RU - Russian Federation", "RW - Rwanda", "BL - Saint Barthélemy", "SH - Saint Helena, Ascension and Tristan da Cunha", "KN - Saint Kitts and Nevis", "LC - Saint Lucia", "MF - Saint Martin (French part)", "PM - Saint Pierre and Miquelon", "VC - Saint Vincent and the Grenadines", "WS - Samoa", "SM - San Marino", "ST - Sao Tome and Principe", "SA - Saudi Arabia", "SCT - Scotland", "SN - Senegal", "RS - Serbia", "SC - Seychelles", "SL - Sierra Leone", "SG - Singapore", "SX - Sint Maarten (Dutch part)", "SK - Slovakia", "SI - Slovenia", "SB - Solomon Islands", "SO - Somalia", "ZA - South Africa", "GS - South Georgia and the South Sandwich Islands", "SS - South Sudan", "ES - Spain", "LK - Sri Lanka", "SD - Sudan", "SR - Suriname", "SJ - Svalbard and Jan Mayen", "SE - Sweden", "CH - Switzerland", "SY - Syrian Arab Republic", "TW - Taiwan (Province of China)", "TJ - Tajikistan", "TZ - Tanzania, the United Republic of", "TH - Thailand", "TL - Timor-Leste", "TG - Togo", "TK - Tokelau", "TO - Tonga", "TT - Trinidad and Tobago", "TN - Tunisia", "TR - Türkiye", "TM - Turkmenistan", "TC - Turks and Caicos Islands", "TV - Tuvalu", "UG - Uganda", "UA - Ukraine", "AE - United Arab Emirates", "GB - United Kingdom", "US - United States", "UM - United States Minor Outlying Islands", "UY - Uruguay", "UZ - Uzbekistan", "VU - Vanuatu", "VE - Venezuela (Bolivarian Republic of)", "VN - Viet Nam", "VG - Virgin Islands, British", "VI - Virgin Islands (U.S.)", "WLS - Wales", "WF - Wallis and Futuna Islands", "EH - Western Sahara", "YE - Yemen", "ZM - Zambia", "ZW - Zimbabwe"], "departments": ["FMS - Field Ministry Support", "EAP - East Asia/Pacific", "EUR - Europe", "LAC - Latin America/Caribbean", "MENA - Middle East/North Africa", "NA - North America", "SA - South Asia", "SSA - Sub-Saharan Africa"], "gl": ["8125 - Contract Labor", "8120 - Operations", "8110 - Training", "8115 - Shepherding", "8135 - Growth", "8130 - Lesson Printing & Distribution", "8140 - Regional Servant's Team", "7305 - Ambassador Expenses", "7235 - Credit Card Fees", "7240 - Foreign Currency Exchange Fees"], "classes": ["CBSI - Other", "ADT - Adult", "NXG - C&Y", "SPK - Spoken CBS", "CCT - CBS Connect", "IPB - Prison"], "expenseTypes": ["Airfare", "Ground Transportation", "Visas and other related expenses", "Lodging", "Meals", "Printing", "Contract Labor", "Conference Fees"]};
@@ -443,6 +477,8 @@ const QUICK_PROG = ["MD","GE","AM","UA","BY","RO","US","EUR"];
 
 const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData ? window.Telegram.WebApp : null;
 const DEMO = !CONFIG.API_URL;
+const WEB = !tg && !DEMO;   // opened in a normal browser: email + password, files are downloaded
+if(WEB) document.documentElement.classList.add("web");
 /* What phone this is: decided once at start, from Telegram first, then from the browser */
 const DEVICE = (()=>{ const ua=navigator.userAgent||"", pf=(tg&&tg.platform)||"";
   const os = pf==="android"||pf==="android_x"||/Android/i.test(ua) ? "android" : /^(ios|macos)$/.test(pf)||/iPhone|iPad|iPod/.test(ua) ? "ios" : "other";
@@ -555,11 +591,12 @@ async function api(action, data={}, timeoutMs) {
   const ctl = timeoutMs && window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(()=>ctl.abort(), timeoutMs) : 0;
   let res;
   try{ res = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, signal: ctl ? ctl.signal : undefined,
-    body: JSON.stringify(Object.assign({ action, initData: tg ? tg.initData : "", ek: S.ek || "" }, data)) }); }
+    body: JSON.stringify(Object.assign({ action, initData: tg ? tg.initData : "", ek: S.ek || "" }, WEB && webCreds() ? { session: webCreds().ws } : {}, data)) }); }
   catch(e){ if(e && e.name==="AbortError"){ const x=new Error("SLOW"); x.slow=true; throw x; } throw e; }
   finally{ clearTimeout(tm); }
   const j = await res.json();
   if (!j.ok){ const er=new Error(j.error || "Server error");
+    if(WEB && j.error==="WEB_SESSION" && !/^acc/.test(action)){ webForget(); S.screen="auth"; render(); }
     if(/^DUPLICATE:/.test(j.error||"")){ try{ er.dup=JSON.parse(j.error.slice(10)); }catch(x){} er.message=T().dupShort; }
     throw er; }
   return j;
@@ -834,11 +871,11 @@ function render(){
   const m=$("#main");
   // iOS-style navigation: deeper screen pushes in from the right, going up pops back; same-level swaps cross-fade
   const key=S.screen+"/"+(S.screen==="wizard"?S.step:"")+"/"+(S.formId||"");
-  const depth=({home:0,forms:1,templates:1,profile:1,pending:1,error:1,form:2,wizard:3})[S.screen]+(S.screen==="wizard"?(S.step||1)/10:0);
+  const depth=({home:0,auth:0,forms:1,templates:1,profile:1,pending:1,error:1,form:2,wizard:3})[S.screen]+(S.screen==="wizard"?(S.step||1)/10:0);
   const nav=key!==S._navKey, first=!S._navKey, dir=first?0:depth>S._navDepth?1:depth<S._navDepth?-1:0;
   let ghost=null;
   if(nav && !first && !S._noAnim && !REDUCED() && !document.hidden && m.animate){ endNav(); ghost=makeGhost(m,dir<0?4:2); }
-  ({ home:vHome, wizard:vWizard, forms:vForms, form:vFormDetail, templates:vTemplates, profile:vProfile, pending:vPending, error:vError })[S.screen](m);
+  ({ home:vHome, wizard:vWizard, forms:vForms, form:vFormDetail, templates:vTemplates, profile:vProfile, pending:vPending, error:vError, auth:vAuth })[S.screen](m);
   if(!nav) return;
   S._navKey=key; S._navDepth=depth; if(S._noAnim) return;
   if(first){ if(!REDUCED()){ m.classList.add("first"); setTimeout(()=>m.classList.remove("first"),1200); } return; }
@@ -1107,8 +1144,10 @@ function chooseForm(mode, step2){
   el.querySelector("[data-x]").onclick=closeChooser;
   /* Android: keep the sheet above the keyboard and the field in sight */
   const vv=window.visualViewport;
+  /* iOS moves the sheet above the keyboard by itself — lifting it again pushed it to the top, under Telegram's Close / ••• buttons */
   const lift=()=>{ if(!el.isConnected){ if(vv) vv.removeEventListener("resize",lift); return; }
-    const kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0; box.style.bottom=kb+"px"; box.style.maxHeight=kb?`calc(${vv.height}px - 12px)`:""; };
+    if(!ANDROID) return;
+    const kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0; box.style.bottom=kb+"px"; box.style.maxHeight=kb?`calc(${vv.height}px - 12px - var(--tg-top,0px))`:""; };
   if(vv) vv.addEventListener("resize",lift);
   $("#nfTitle").addEventListener("focus",()=>setTimeout(()=>{ lift(); const f=$("#nfForm"); if(f) f.scrollIntoView({block:"end"}); },320));
   if(step2) firstReceipt(nf?nf.title:"");
@@ -1135,7 +1174,8 @@ function startDraft(file, existing){
 }
 function openReceipt(id){ S.backScroll={screen:S.screen,formId:S.formId,y:window.scrollY};   // coming back = the same place in the list
   const r=S.receipts.find(x=>String(x.id)===String(id)); if(!r){ toast(T().notFound); refresh().then(render).catch(()=>{}); return; } startDraft(null,r); }
-function pickFile(how){ const inp = how==="file" ? $("#fileInputDoc") : (how===true||how==="gallery") ? $("#fileInputGallery") : $("#fileInput"); inp.value="";
+function pickFile(how){ if(DESKTOP && (how===false||how==="camera")) how="gallery";
+  const inp = how==="file" ? $("#fileInputDoc") : (how===true||how==="gallery") ? $("#fileInputGallery") : $("#fileInput"); inp.value="";
   store("camAway",{at:Date.now(),form:S.pendingForm||null}); inp.click(); }
 /* Back in the app with the page still alive = nothing was lost */
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") setTimeout(()=>store("camAway",null),1500); });
@@ -1753,7 +1793,8 @@ async function vFormDetail(m){
       <div class="row" style="gap:18px"><span><b class="num" style="font-size:24px;font-weight:800">${live?rows.length:(f.count||rows.length)}</b> <span class="muted small" style="font-weight:700">${t.receipts(live?rows.length:(f.count||rows.length)).replace(/^\d+\s*/,"")}</span></span><span><b class="num" style="font-size:24px;font-weight:800">$${fmt(total)}</b> <span class="muted small" style="font-weight:700">USD</span></span></div>
       <div class="row" style="flex-wrap:wrap;gap:8px;${live?"":"flex-direction:column;align-items:stretch"}">${rows.length?`<button type="button" class="btn grow" id="fdOpen">${IC.sheet.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.formOpen}</button>`:""}
         ${f.folder_url?`<button type="button" class="btn tilebtn grow" id="fdFolder">${IC.folder.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.openFolder}</button>`:""}
-        ${!live?`<button type="button" class="btn tilebtn grow" id="fdZip">${IC.archive.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.zipBtn}</button>`:""}</div>
+        ${!live&&!WEB?`<button type="button" class="btn tilebtn grow" id="fdZip">${IC.archive.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.zipBtn}</button>`:""}</div>
+      ${!live&&WEB?`<div class="q"><h3>${t.dlTitle}</h3>${dlButtons(f.id)}<div class="muted small" style="font-weight:700;padding:0 4px">${t.dlKeep}</div></div>`:""}
       ${!live?`<div id="reopenZone">${S.reopenAsk===f.id?`<div class="stack"><div class="note warn">${t.reopenQ}</div><div class="row"><button type="button" class="btn light grow" id="reNo">${t.cancel}</button><button type="button" class="btn grow" id="reYes">${t.reopenYes}</button></div></div>`
         :`<button type="button" class="btn tilebtn block" id="reBtn">${IC.undo.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.reopen}</button>`}</div>`:""}
     </div>
@@ -1784,6 +1825,7 @@ async function vFormDetail(m){
     catch(e){ toast(t.err+": "+e.message); S.confirmDelForm=null; render(); } };
   const fo=$("#fdFolder"); if(fo) fo.onclick=()=>openLink(f.folder_url);
   const fz=$("#fdZip"); if(fz) fz.onclick=()=>sendZipNow(f.id,false);
+  if(!live && WEB) wireDl(m, f.id);
   const rb=$("#rnBtn"); if(rb) rb.onclick=()=>{ S.renaming=true; render(); };
   const rs=$("#rnSave"); if(rs) rs.onclick=async()=>{ const v=$("#rnTitle").value.trim(); if(!v) return; try{ await api("renameForm",{id:f.id,title:v}); f.title=v; }catch(e){toast(e.message)} S.renaming=false; render(); };
   const ed=$("#eDate"); if(ed) ed.onchange=e=>opts.reportDate=e.target.value;
@@ -1807,6 +1849,13 @@ async function closeForm(f){
      That part goes on by itself on the server, so after a few seconds the app says "it will arrive in Telegram" and the person can close it. */
   const applyClosed=j=>{ if(j&&j.form){ normIds(j.form); const i=S.forms.findIndex(x=>x.id===f.id); if(i>-1) S.forms[i]=j.form; } else { const x=formById(f.id); if(x) x.status="sent"; }
     S.receipts=S.receipts.filter(r=>r.form_id!==f.id); saveSnap(); S.formRows=null; };
+  if(WEB){
+    try{ const j=await api("closeForm",{id:f.id,meta:{reportDate:opts.reportDate||today(),rateMode:opts.rateMode||"reportDate"}},300000);
+      if(j.xlsx) DLC[f.id]=packBlobs(j);
+      applyClosed(j); ov.done(j.form||f,false,true); }
+    catch(e){ ov.close(); toast(t.err+": "+webErr(e)); haptic("error"); refresh().catch(()=>{}); }
+    S.closingNow=false; render(); window.scrollTo(0,0); return;
+  }
   try{
     if(!canBotWrite()) await askWriteAccess();
     const call=()=>api("closeForm",{id:f.id,meta:{reportDate:opts.reportDate||today(),rateMode:opts.rateMode||"reportDate"}});
@@ -1838,11 +1887,12 @@ function sentOverlay(f){
     <button type="button" class="btn block" id="sentOk" hidden>${t.done2}</button></div>`;
   document.body.appendChild(v); requestAnimationFrame(()=>v.classList.add("in"));
   const close=()=>{ v.classList.remove("in"); v.classList.add("closing"); v.style.pointerEvents="none"; setTimeout(()=>v.remove(),250); };
-  return { close, done(form,bg){
+  return { close, done(form,bg,web){
     v.querySelector(".sentmark").innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="c" cx="60" cy="60" r="54"/><path class="k" d="M36 62l16 16 32-36"/></svg>`;
-    v.classList.add("ok"); $("#sentH").textContent=t.sentTitle; $("#sentP").textContent=bg?t.sentBg:t.sentSoon; $("#sentSum").hidden=false; $("#sentOk").hidden=false;
+    v.classList.add("ok"); $("#sentH").textContent=t.sentTitle; $("#sentP").textContent=web?t.sentWeb:bg?t.sentBg:t.sentSoon; $("#sentSum").hidden=false; $("#sentOk").hidden=false;
+    if(web){ const box=document.createElement("div"); box.style.width="100%"; box.innerHTML=dlButtons(form.id||f.id); $("#sentOk").before(box); wireDl(box, form.id||f.id); $("#sentOk").classList.add("light"); }
     chime(); haptic("success"); setTimeout(()=>{ try{ tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("heavy"); }catch(e){} },380);
-    $("#sentOk").onclick=()=>{ close(); go("forms"); }; } };
+    $("#sentOk").onclick=()=>{ close(); if(web){ S.formId=form.id||f.id; go("form"); } else go("forms"); }; } };
 }
 
 /* ---------- TEMPLATES ---------- */
@@ -1870,8 +1920,8 @@ function readProfile(){ return { name:$("#pName").value.trim(), prepared_by:$("#
 function vProfile(m){
   const t=T();
   setHeader(t.profTitle, ()=>go("home"));
-  m.innerHTML=`<section class="screen"><div class="card stack">${profileForm(S.user)}</div><div id="homeBox"></div><button type="button" class="btn light block" id="pGuide">${IC.receipt.replace("<svg","<svg width=\"20\" height=\"20\"")} ${t.guideOpen}</button>${S.user.role==="admin"?`<div class="q"><h3>${t.users}</h3><div id="users" class="rows"><div class="empty"><span class="spin"></span></div></div></div>`:""}</section>`;
-  homeScreenOffer();
+  m.innerHTML=`<section class="screen"><div class="card stack">${profileForm(S.user)}</div><div id="homeBox"></div><button type="button" class="btn light block" id="pGuide">${IC.receipt.replace("<svg","<svg width=\"20\" height=\"20\"")} ${t.guideOpen}</button><div id="webBox"></div>${S.user.role==="admin"?`<div class="q"><h3>${t.users}</h3><div id="users" class="rows"><div class="empty"><span class="spin"></span></div></div></div>`:""}</section>`;
+  homeScreenOffer(); webProfileBox();
   $("#pGuide").onclick=()=>startGuide(true);
   if(S.user.role==="admin") api("listUsers").then(j=>{ $("#users").innerHTML=j.users.map(u=>`<div class="lrow" style="cursor:default"><span class="tile">${IC.person}</span><span class="t">${esc(u.name)}</span>
     ${u.role==="admin"?`<span class="tag">admin</span>`:`<button type="button" class="btn ${u.status==="active"?"tilebtn":""}" style="min-height:36px;padding:0 14px;font-size:13px" data-u="${esc(u.tg_id)}" data-s="${u.status==="active"?"blocked":"active"}">${u.status==="active"?t.block:t.approve}</button>`}
@@ -1889,7 +1939,7 @@ function homeScreenOffer(){
   }); }catch(e){}
 }
 try{ tg && tg.onEvent && tg.onEvent("homeScreenAdded",()=>{ toast(T().homeAdded); const b=$("#homeBox"); if(b) b.innerHTML=`<div class="note info">${T().homeAdded}</div>`; }); }catch(e){}
-function vPending(m){ setHeader("",null); m.innerHTML=`<section class="screen"><div class="card empty"><span class="tile">${IC.person}</span><span>${T().pending}</span></div></section>`; setDock(null); }
+function vPending(m){ setHeader("",null); m.innerHTML=`<section class="screen"><div class="card empty"><span class="tile">${IC.person}</span><span>${WEB?T().pendingWeb:T().pending}</span></div></section>`; setDock(null); }
 function vError(m){ const t=T(); setHeader("",null);
   if(/KEY_MISMATCH/.test(S.error)){
     m.innerHTML=`<section class="screen"><div class="card stack"><h2 style="display:flex;align-items:center;gap:10px">${INFB}${t.keyMisT}</h2><div class="small" style="font-weight:600">${t.keyMisD}</div></div>
@@ -1901,6 +1951,274 @@ function vError(m){ const t=T(); setHeader("",null);
     setDock({cta:{html:t.tryAgain,onClick:boot}}); return; }
   m.innerHTML=`<section class="screen"><div class="note bad">${esc(S.error==="KEY_STORE"?t.keyStore:S.error)}</div></section>`; setDock({cta:{html:t.tryAgain,onClick:boot}}); }
 
+/* ===================== WEB VERSION (normal browser, outside Telegram) =====================
+   Sign-in: email + password. The password never leaves the browser: PBKDF2 (300 000 rounds) turns it into
+   · "auth" — what the server checks (it keeps only a hash of it)
+   · a wrapping key — locks the person's own encryption key; the server stores only that locked copy.
+   Finished forms are downloaded (ZIP / Excel / receipts) or handed to the mail app — nothing is sent from the server. */
+Object.assign(TX.ru,{ auTag:"Чеки → claim-форма за минуту", auLogin:"Войти", auEmail:"Email", auPass:"Пароль", auPass2:"Пароль ещё раз", auName:"Имя и фамилия (как в банке, латиницей)",
+  auRemember:"Запомнить это устройство", auNoAcc:"Нет аккаунта?", auCreate:"Создать аккаунт", auForgot:"Забыли пароль?", auHave:"Уже есть аккаунт?", auGetCode:"Получить код",
+  auCodeSent:e=>"Мы отправили 6-значный код на "+e+". Проверьте и «Спам».", auCode:"Код из письма", auNewPass:"Новый пароль", auSave:"Сохранить пароль", auResend:"Отправить код ещё раз",
+  auResetT:"Новый пароль", auResetW:"Старые чеки и формы зашифрованы прежним паролем. После сброса их не открыть — приложение предложит начать заново. Отправленные формы у вас уже есть в файлах.",
+  auPassRule:"Минимум 8 символов", auPassMis:"Пароли не совпадают", auCheck:"Проверяю…", auPrivacy:"Пароль не покидает этот браузер. Чеки зашифрованы ключом, который открывается только им.",
+  auErr:{BAD_LOGIN:"Неверный email или пароль", EMAIL_TAKEN:"Этот email уже зарегистрирован — войдите или восстановите пароль", BAD_CODE:"Неверный код", CODE_EXPIRED:"Код устарел — запросите новый",
+    TOO_MANY:"Слишком много попыток. Подождите 15 минут.", BAD_EMAIL:"Проверьте email", RESET_IN_TELEGRAM:"Этот аккаунт связан с Telegram. Задайте новый пароль в приложении в Telegram: Профиль → Веб-версия."},
+  pendingWeb:"Аккаунт создан. Администратор откроет доступ — вам придёт письмо.", acTitle:"Аккаунт", acChange:"Сменить пароль", acOut:"Выйти", acChanged:"Пароль изменён",
+  dlTitle:"Файлы формы", dlZip:"Скачать всё (ZIP)", dlXlsx:"Excel-форма", dlRecs:"Чеки", dlMail:"Отправить по почте", dlShare:"Поделиться", dlMaking:"Готовлю файлы…", dlHint:"Файлы собираются заново при каждом скачивании и нигде не хранятся.",
+  dlMailHint:"Письмо открыто — прикрепите скачанные файлы (они в «Загрузках»).", sentWeb:"Форма готова. Скачайте файлы или отправьте их по почте.", dlKeep:"Через 30 дней чеки удалятся с сервера — сохраните файлы.",
+  draftXlsx:"Скачать черновик .xlsx", upS:"Загрузить чеки", dropHere:"Отпустите — прочитаю чеки",
+  wbTitle:"Веб-версия", wbOff:"Откройте формы на компьютере: задайте email и пароль.", wbOn:e=>"Включена: "+e, wbSet:"Задать email и пароль", wbChange:"Сменить email или пароль", wbDone:"Готово — войдите на сайте с этим email и паролем", wbSite:"Сайт:" });
+Object.assign(TX.en,{ auTag:"Receipts → claim form in a minute", auLogin:"Sign in", auEmail:"Email", auPass:"Password", auPass2:"Repeat password", auName:"Full name (as on your bank account)",
+  auRemember:"Remember this device", auNoAcc:"No account yet?", auCreate:"Create account", auForgot:"Forgot password?", auHave:"Already have an account?", auGetCode:"Get a code",
+  auCodeSent:e=>"We sent a 6-digit code to "+e+". Check Spam too.", auCode:"Code from the email", auNewPass:"New password", auSave:"Save password", auResend:"Send the code again",
+  auResetT:"New password", auResetW:"Your receipts and forms are locked with the old password. After a reset they can't be opened — the app will offer to start fresh. Forms you already sent are in your files.",
+  auPassRule:"At least 8 characters", auPassMis:"Passwords don't match", auCheck:"Checking…", auPrivacy:"Your password never leaves this browser. Receipts are encrypted with a key only it can open.",
+  auErr:{BAD_LOGIN:"Wrong email or password", EMAIL_TAKEN:"This email is already registered — sign in or reset the password", BAD_CODE:"Wrong code", CODE_EXPIRED:"The code has expired — ask for a new one",
+    TOO_MANY:"Too many tries. Wait 15 minutes.", BAD_EMAIL:"Check the email", RESET_IN_TELEGRAM:"This account is linked to Telegram. Set a new password in the Telegram app: Profile → Web version."},
+  pendingWeb:"Account created. An admin will approve it and you'll get an email.", acTitle:"Account", acChange:"Change password", acOut:"Sign out", acChanged:"Password changed",
+  dlTitle:"Form files", dlZip:"Download all (ZIP)", dlXlsx:"Excel form", dlRecs:"Receipts", dlMail:"Send by email", dlShare:"Share", dlMaking:"Preparing files…", dlHint:"Files are made fresh on every download and are not stored anywhere.",
+  dlMailHint:"Your email is open — attach the downloaded files (they are in Downloads).", sentWeb:"The form is ready. Download the files or send them by email.", dlKeep:"In 30 days the receipts are deleted from the server — keep the files.",
+  draftXlsx:"Download draft .xlsx", upS:"Upload receipts", dropHere:"Drop to read the receipts",
+  wbTitle:"Web version", wbOff:"Use your forms on a computer: set an email and password.", wbOn:e=>"On: "+e, wbSet:"Set email and password", wbChange:"Change email or password", wbDone:"Done — sign in on the website with this email and password", wbSite:"Website:" });
+Object.assign(TX.uk,{ auTag:"Чеки → claim-форма за хвилину", auLogin:"Увійти", auEmail:"Email", auPass:"Пароль", auPass2:"Пароль ще раз", auName:"Ім’я та прізвище (як у банку, латиницею)",
+  auRemember:"Запам’ятати цей пристрій", auNoAcc:"Немає акаунта?", auCreate:"Створити акаунт", auForgot:"Забули пароль?", auHave:"Вже є акаунт?", auGetCode:"Отримати код",
+  auCodeSent:e=>"Ми надіслали 6-значний код на "+e+". Перевірте й «Спам».", auCode:"Код з листа", auNewPass:"Новий пароль", auSave:"Зберегти пароль", auResend:"Надіслати код ще раз",
+  auResetT:"Новий пароль", auResetW:"Старі чеки й форми зашифровані попереднім паролем. Після скидання їх не відкрити — застосунок запропонує почати заново. Надіслані форми у вас уже є у файлах.",
+  auPassRule:"Щонайменше 8 символів", auPassMis:"Паролі не збігаються", auCheck:"Перевіряю…", auPrivacy:"Пароль не залишає цей браузер. Чеки зашифровані ключем, який відкривається лише ним.",
+  auErr:{BAD_LOGIN:"Неправильний email або пароль", EMAIL_TAKEN:"Цей email уже зареєстровано — увійдіть або відновіть пароль", BAD_CODE:"Неправильний код", CODE_EXPIRED:"Код застарів — запросіть новий",
+    TOO_MANY:"Забагато спроб. Зачекайте 15 хвилин.", BAD_EMAIL:"Перевірте email", RESET_IN_TELEGRAM:"Цей акаунт пов’язаний з Telegram. Задайте новий пароль у застосунку в Telegram: Профіль → Веб-версія."},
+  pendingWeb:"Акаунт створено. Адміністратор відкриє доступ — вам прийде лист.", acTitle:"Акаунт", acChange:"Змінити пароль", acOut:"Вийти", acChanged:"Пароль змінено",
+  dlTitle:"Файли форми", dlZip:"Завантажити все (ZIP)", dlXlsx:"Excel-форма", dlRecs:"Чеки", dlMail:"Надіслати поштою", dlShare:"Поділитися", dlMaking:"Готую файли…", dlHint:"Файли збираються заново при кожному завантаженні й ніде не зберігаються.",
+  dlMailHint:"Лист відкрито — прикріпіть завантажені файли (вони в «Завантаженнях»).", sentWeb:"Форма готова. Завантажте файли або надішліть їх поштою.", dlKeep:"Через 30 днів чеки видаляться із сервера — збережіть файли.",
+  draftXlsx:"Завантажити чернетку .xlsx", upS:"Завантажити чеки", dropHere:"Відпустіть — прочитаю чеки",
+  wbTitle:"Веб-версія", wbOff:"Відкривайте форми на комп’ютері: задайте email і пароль.", wbOn:e=>"Увімкнено: "+e, wbSet:"Задати email і пароль", wbChange:"Змінити email або пароль", wbDone:"Готово — увійдіть на сайті з цим email і паролем", wbSite:"Сайт:" });
+
+const WEB_URL="ernoxq.github.io/claimformapp";
+const DESKTOP = WEB && !matchMedia("(pointer:coarse)").matches;
+if(DESKTOP) ["ru","en","uk"].forEach(l=>TX[l].snapShort=TX[l].upS);   // on a computer the main button opens the file picker
+
+/* ---------- crypto ---------- */
+const b64u8 = u8 => { let s=""; u8=new Uint8Array(u8); for(let i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s); };
+const u8b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+const newSalt = () => b64u8(crypto.getRandomValues(new Uint8Array(16))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function pwDerive(pw, salt){
+  const km=await crypto.subtle.importKey("raw", new TextEncoder().encode(String(pw).normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:new TextEncoder().encode("cfa-v1:"+salt), iterations:300000, hash:"SHA-256"}, km, 512));
+  return { auth:b64u8(bits.slice(0,32)), wk:await crypto.subtle.importKey("raw", bits.slice(32), "AES-GCM", false, ["encrypt","decrypt"]) };
+}
+async function wrapEk(wk, ek){ const iv=crypto.getRandomValues(new Uint8Array(12)), ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv}, wk, new TextEncoder().encode(ek)));
+  const out=new Uint8Array(12+ct.length); out.set(iv); out.set(ct,12); return b64u8(out); }
+async function unwrapEk(wk, w){ const raw=u8b64(w); return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)}, wk, raw.slice(12))); }
+const randKey = () => b64u8(crypto.getRandomValues(new Uint8Array(32)));
+/* email + password → fresh salt, auth and the key locked with the password */
+async function credsFor(pw, ek){ const salt=newSalt(), d=await pwDerive(pw, salt); return { salt, auth:d.auth, wrapped:await wrapEk(d.wk, ek) }; }
+
+/* ---------- where the browser keeps its sign-in ---------- */
+const sess={ get(k){ try{ const v=sessionStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }, set(k,v){ try{ v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+function webCreds(){ const l=load("wc",null); return (l&&l.ws)?l:(sess.get("wc")||null); }
+function webSave(c, remember){ if(remember){ store("wc",c); sess.set("wc",null); } else { sess.set("wc",c); store("wc",null); } }
+function webForget(){ store("wc",null); sess.set("wc",null); store("snap",null); S.ek=""; S.user=null; S.forms=[]; S.receipts=[]; S.templates=[]; }
+function webErr(e){ const m=String(e&&e.message||e), t=T(); return (t.auErr&&t.auErr[m]) || (/Failed to fetch|NetworkError|Load failed/i.test(m)?t.err+": offline":m); }
+
+/* ---------- sign-in / sign-up / new password ---------- */
+function vAuth(m){
+  const t=T(), A=S.auth||(S.auth={mode:"login",step:1,email:load("lastEmail","")});
+  setHeader("",null); setDock(null);
+  const pwField=(id,label,ac)=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="password" autocomplete="${ac}" minlength="8"></div>`;
+  let body="";
+  if(A.mode==="login") body=`
+    <div class="field"><label for="auE">${t.auEmail}</label><input id="auE" type="email" autocomplete="username" inputmode="email" value="${esc(A.email||"")}"></div>
+    ${pwField("auP",t.auPass,"current-password")}
+    <label class="au-check"><input type="checkbox" id="auR" ${A.remember===false?"":"checked"}><span>${t.auRemember}</span></label>
+    <button type="submit" class="btn block" id="auGo">${t.auLogin}</button>
+    <div class="au-links"><button type="button" class="linkbtn" data-mode="reset">${t.auForgot}</button><span>${t.auNoAcc} <button type="button" class="linkbtn" data-mode="signup">${t.auCreate}</button></span></div>`;
+  else if(A.step===1) body=`
+    ${A.mode==="signup"?`<div class="field"><label for="auN">${t.auName}</label><input id="auN" type="text" autocomplete="name" value="${esc(A.name||"")}"></div>`:""}
+    <div class="field"><label for="auE">${t.auEmail}</label><input id="auE" type="email" autocomplete="email" inputmode="email" value="${esc(A.email||"")}"></div>
+    ${A.mode==="reset"?`<div class="note warn small">${esc(t.auResetW)}</div>`:""}
+    <button type="submit" class="btn block" id="auGo">${t.auGetCode}</button>
+    <div class="au-links"><span>${t.auHave} <button type="button" class="linkbtn" data-mode="login">${t.auLogin}</button></span></div>`;
+  else body=`
+    <div class="small" style="font-weight:700">${esc(t.auCodeSent(A.email))}</div>
+    <div class="field"><label for="auC">${t.auCode}</label><input id="auC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div>
+    ${pwField("auP",A.mode==="reset"?t.auNewPass:t.auPass,"new-password")}${pwField("auP2",t.auPass2,"new-password")}
+    <div class="muted small" style="font-weight:700;padding:0 4px">${t.auPassRule}</div>
+    <label class="au-check"><input type="checkbox" id="auR" ${A.remember===false?"":"checked"}><span>${t.auRemember}</span></label>
+    <button type="submit" class="btn block" id="auGo">${A.mode==="reset"?t.auSave:t.auCreate}</button>
+    <div class="au-links"><button type="button" class="linkbtn" id="auAgain">${t.auResend}</button><button type="button" class="linkbtn" data-mode="login">${t.auLogin}</button></div>`;
+  m.innerHTML=`<section class="screen au-wrap"><form class="card au-card" id="auForm" action="#" novalidate>
+      <div class="au-brand"><span class="au-logo">${IC.receipt}</span><div><b>CBS Claim Form</b><span class="muted small">${t.auTag}</span></div></div>
+      <h2>${A.mode==="login"?t.auLogin:A.mode==="signup"?t.auCreate:t.auResetT}</h2>
+      ${body}
+      <div class="note bad small" id="auMsg" ${A.err?"":"hidden"}>${esc(A.err||"")}</div>
+    </form>
+    <div class="muted small au-foot">${INFB.replace('class="infb"','class="infb" style="width:16px;height:16px"')} ${t.auPrivacy}</div></section>`;
+  A.err="";
+  const keep=()=>{ const e=$("#auE"), n=$("#auN"), r=$("#auR"); if(e) A.email=e.value.trim(); if(n) A.name=n.value.trim(); if(r) A.remember=r.checked; };
+  m.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ keep(); S.auth={mode:b.dataset.mode,step:1,email:A.email,name:A.name,remember:A.remember}; render(); });
+  const again=$("#auAgain"); if(again) again.onclick=()=>{ A.step=1; render(); };
+  $("#auForm").onsubmit=async ev=>{ ev.preventDefault(); keep();
+    const btn=$("#auGo"), msg=$("#auMsg"), label=btn.innerHTML;
+    const fail=e=>{ msg.textContent=webErr(e); msg.hidden=false; btn.disabled=false; btn.innerHTML=label; haptic("error"); };
+    msg.hidden=true; btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`;
+    try{
+      if(A.mode==="login"){
+        const pw=$("#auP").value; if(!A.email||!pw) throw new Error(t.auErr.BAD_LOGIN);
+        const {salt}=await api("accSalt",{email:A.email}), d=await pwDerive(pw,salt);
+        const j=await api("accLogin",{email:A.email,auth:d.auth});
+        const ek=await unwrapEk(d.wk,j.wrapped);
+        return webIn({ws:j.token,ek,email:A.email.toLowerCase()}, A.remember!==false);
+      }
+      if(A.step===1){
+        if(A.mode==="signup" && !A.name) throw new Error(t.req+" "+t.auName);
+        await api("accCode",{email:A.email,purpose:A.mode,lang:S.lang});
+        A.step=2; render(); setTimeout(()=>{ const c=$("#auC"); if(c) c.focus(); },50); return;
+      }
+      const code=$("#auC").value.trim(), pw=$("#auP").value, pw2=$("#auP2").value;
+      if(pw.length<8) throw new Error(t.auPassRule); if(pw!==pw2) throw new Error(t.auPassMis);
+      const ek=randKey(), c=await credsFor(pw,ek);
+      const j=await api(A.mode==="signup"?"accSignup":"accReset",Object.assign({email:A.email,code,name:A.name,lang:S.lang,ek},c));
+      return webIn({ws:j.token,ek,email:A.email.toLowerCase()}, A.remember!==false);
+    }catch(e){ fail(e); }
+  };
+  if(!DEMO) setTimeout(()=>{ const f=$(A.mode==="login"&&A.email?"#auP":A.step===2?"#auC":"#auE"); if(f && DESKTOP) f.focus(); },80);
+}
+function webIn(c, remember){ webSave(c, remember); store("lastEmail",c.email); S.auth=null; S.ek=c.ek; haptic("success"); S.screen="pending"; render(); boot(); }
+async function webLogout(){ const c=webCreds(); try{ if(c) await api("accLogout",{session:c.ws}); }catch(e){} webForget(); S.screen="auth"; render(); }
+
+/* profile → account (web) / web version (Telegram) */
+function webProfileBox(){
+  const box=$("#webBox"), t=T(); if(!box || DEMO) return;
+  if(WEB){
+    const c=webCreds()||{};
+    box.innerHTML=`<div class="q"><h3>${t.acTitle}</h3><div class="card stack"><b style="word-break:break-all">${esc(c.email||"")}</b><div id="pwZone"></div>
+      <div class="row"><button type="button" class="btn light grow" id="acPw">${t.acChange}</button><button type="button" class="btn danger grow" id="acOut">${t.acOut}</button></div></div></div>`;
+    $("#acOut").onclick=webLogout;
+    $("#acPw").onclick=()=>{ $("#pwZone").innerHTML=`<form class="stack" id="pwF" action="#" novalidate>
+        <div class="field"><label for="pw1">${t.auNewPass}</label><input id="pw1" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="pw2">${t.auPass2}</label><input id="pw2" type="password" autocomplete="new-password"></div>
+        <button type="submit" class="btn block" id="pwGo">${t.auSave}</button></form>`;
+      $("#pwF").onsubmit=async ev=>{ ev.preventDefault(); const a=$("#pw1").value, b=$("#pw2").value, g=$("#pwGo");
+        if(a.length<8){ toast(t.auPassRule); return; } if(a!==b){ toast(t.auPassMis); return; }
+        g.disabled=true; g.innerHTML=`<span class="spin"></span>`;
+        try{ const cr=webCreds(), j=await api("accPassword",Object.assign({session:cr.ws},await credsFor(a,cr.ek))); webSave(Object.assign({},cr,{ws:j.token}), !!load("wc",null)); toast(t.acChanged); webProfileBox(); }
+        catch(e){ toast(webErr(e)); g.disabled=false; g.textContent=t.auSave; } }; };
+    return;
+  }
+  if(!tg) return;
+  box.innerHTML=`<div class="q"><h3>${t.wbTitle}</h3><div class="card stack" id="wbCard"><div class="empty"><span class="spin"></span></div></div></div>`;
+  api("accLinkInfo").then(j=>{ const c=$("#wbCard"); if(!c) return;
+    c.innerHTML=`<div class="small" style="font-weight:700">${j.email?esc(t.wbOn(j.email)):esc(t.wbOff)}</div><div class="small muted" style="font-weight:700">${t.wbSite} <b>${WEB_URL}</b></div>
+      <button type="button" class="btn ${j.email?"light":""} block" id="wbSet">${j.email?t.wbChange:t.wbSet}</button>`;
+    $("#wbSet").onclick=()=>openLinkSheet(j.email||""); })
+  .catch(()=>{ box.innerHTML=""; });                   // server without the web part yet → nothing to show
+}
+function openLinkSheet(email){
+  closeChooser(); const t=T(), st={step:1,email};
+  const el=document.createElement("div"); el.className="chooser"; el.id="chooser";
+  el.innerHTML=`<div class="backdrop" data-x="1"></div><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="lkT"><div class="grab"></div><h2 id="lkT">${t.wbTitle}</h2><form id="lkF" class="stack" action="#" novalidate></form></div>`;
+  document.body.appendChild(el); el.querySelector("[data-x]").onclick=closeChooser;
+  const F=el.querySelector("#lkF");
+  const draw=()=>{ F.innerHTML = st.step===1
+      ? `<div class="small" style="font-weight:600">${esc(t.wbOff)}</div><div class="field"><label for="lkE">${t.auEmail}</label><input id="lkE" type="email" inputmode="email" autocomplete="email" value="${esc(st.email)}"></div><button type="submit" class="btn block" id="lkGo">${t.auGetCode}</button>`
+      : `<div class="small" style="font-weight:700">${esc(t.auCodeSent(st.email))}</div><div class="field"><label for="lkC">${t.auCode}</label><input id="lkC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+         <div class="field"><label for="lkP">${t.auPass}</label><input id="lkP" type="password" autocomplete="new-password"></div><div class="field"><label for="lkP2">${t.auPass2}</label><input id="lkP2" type="password" autocomplete="new-password"></div>
+         <div class="muted small" style="font-weight:700">${t.auPassRule}</div><button type="submit" class="btn block" id="lkGo">${t.auSave}</button>`; };
+  draw();
+  F.onsubmit=async ev=>{ ev.preventDefault(); const g=$("#lkGo"), lab=g.innerHTML; g.disabled=true; g.innerHTML=`<span class="spin"></span>`;
+    try{
+      if(st.step===1){ st.email=$("#lkE").value.trim(); await api("accCode",{email:st.email,purpose:"link",lang:S.lang}); st.step=2; draw(); return; }
+      const pw=$("#lkP").value; if(pw.length<8) throw new Error(t.auPassRule); if(pw!==$("#lkP2").value) throw new Error(t.auPassMis);
+      await api("accLink",Object.assign({email:st.email,code:$("#lkC").value.trim()},await credsFor(pw,S.ek)));
+      haptic("success"); toast(t.wbDone); closeChooser(); webProfileBox();
+    }catch(e){ haptic("error"); toast(webErr(e)); g.disabled=false; g.innerHTML=lab; } };
+}
+
+/* ---------- files: download, ZIP, share / email ---------- */
+const DLC={};   // the files of a form, kept in this tab only
+function packBlobs(p){ const toBlob=f=>new File([u8b64(f.b64)], f.name, {type:f.mime||"application/octet-stream"});
+  return { name:p.name, xlsx:toBlob(p.xlsx), files:(p.files||[]).map(toBlob), missing:p.missing||[] }; }
+async function formPack(id){ if(DLC[id]) return DLC[id]; const j=await api("download",{id}, 170000); return (DLC[id]=packBlobs(j)); }
+/* ZIP without any library (stored, no compression: photos and .xlsx are compressed already) */
+const CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=CRC[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+async function makeZip(files, name){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  const d=new Date(), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(const f of files){
+    const data=new Uint8Array(await f.arrayBuffer()), nm=enc.encode(f.name), crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(10,dt,true); h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(12,dt,true); c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+data.length;
+  }
+  const csize=central.reduce((a,x)=>a+x.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new File(parts.concat(central,[new Uint8Array(e.buffer)]), name, {type:"application/zip"});
+}
+function saveFile(f){ const u=URL.createObjectURL(f), a=document.createElement("a"); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+async function saveFiles(fs){ for(const f of fs){ saveFile(f); await wait(350); } }
+const canShareFiles=fs=>{ try{ return !!(navigator.canShare && navigator.canShare({files:fs})); }catch(e){ return false; } };
+async function dlDo(id, what, btn){
+  const t=T(), lab=btn&&btn.innerHTML;
+  if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span> ${t.dlMaking}`; }
+  try{
+    const p=await formPack(id), zipName=p.name+".zip";
+    if(what==="zip") saveFile(await makeZip([p.xlsx].concat(p.files), zipName));
+    else if(what==="xlsx") saveFile(p.xlsx);
+    else if(what==="recs") await saveFiles(p.files);
+    else if(what==="mail"){
+      const zip=await makeZip([p.xlsx].concat(p.files), zipName), set=[p.xlsx, zip];
+      if(canShareFiles(set)){ try{ await navigator.share({files:set, title:p.name}); }catch(e){ if(e&&e.name!=="AbortError") throw e; } }
+      else { saveFile(p.xlsx); await wait(350); saveFile(zip); setTimeout(()=>{ location.href="mailto:?subject="+encodeURIComponent(p.name)+"&body="+encodeURIComponent(t.dlMailHint); },700); toast(t.dlMailHint); }
+    }
+    haptic("success");
+  }catch(e){ toast(t.err+": "+webErr(e)); haptic("error"); }
+  if(btn){ btn.disabled=false; btn.innerHTML=lab; }
+}
+function dlButtons(id){ const t=T(), ic=(k)=>IC[k].replace("<svg","<svg width=\"18\" height=\"18\"");
+  return `<div class="dlbox"><button type="button" class="btn block" data-dl="zip">${ic("archive")} ${t.dlZip}</button>
+    <div class="row"><button type="button" class="btn tilebtn grow" data-dl="xlsx">${ic("sheet")} ${t.dlXlsx}</button><button type="button" class="btn tilebtn grow" data-dl="recs">${ic("image")} ${t.dlRecs}</button></div>
+    <button type="button" class="btn light block" data-dl="mail">${ic("send")} ${t.dlMail}</button></div>`; }
+function wireDl(root, id){ root.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>dlDo(id,b.dataset.dl,b)); }
+
+/* ---------- computer: drop receipt files anywhere, or paste a screenshot ---------- */
+function canAddReceipts(){ return S.user && S.user.status==="active" && ["home","forms","form","templates"].includes(S.screen) && !$(".chooser,.sheetv,.viewer,.sentov,.guide"); }
+function addReceiptFiles(fs){ fs=Array.from(fs||[]).filter(f=>/^image\/|pdf$/.test(f.type)); if(!fs.length || !canAddReceipts()) return;
+  if(S.screen==="form"){ const f=formById(S.formId); if(f && f.status==="open"){ S.pendingForm={id:f.id}; store("lastForm",f.id); } }
+  if(fs.length>1) startBatch(fs); else startDraft(fs[0]); }
+if(WEB){
+  let depth=0; const ov=document.createElement("div"); ov.className="dropov"; ov.hidden=true;
+  const showOv=on=>{ ov.hidden=!on; if(on) ov.innerHTML=`<div>${IC.image}<b>${esc(T().dropHere)}</b></div>`; };
+  document.addEventListener("DOMContentLoaded",()=>document.body.appendChild(ov)); if(document.body) document.body.appendChild(ov);
+  addEventListener("dragenter",e=>{ if(!e.dataTransfer || ![...e.dataTransfer.types].includes("Files") || !canAddReceipts()) return; e.preventDefault(); depth++; showOv(true); });
+  addEventListener("dragover",e=>{ if(e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+  addEventListener("dragleave",()=>{ depth=Math.max(0,depth-1); if(!depth) showOv(false); });
+  addEventListener("drop",e=>{ if(!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); depth=0; showOv(false); addReceiptFiles(e.dataTransfer.files); });
+  addEventListener("paste",e=>{ if(TEXTY(document.activeElement)) return; const fs=[...(e.clipboardData&&e.clipboardData.files||[])]; if(fs.length){ e.preventDefault(); addReceiptFiles(fs); } });
+}
+
+/* texts that talk about Telegram get their web wording */
+if(WEB){
+  const W={
+    ru:{priv:"Ваши чеки и формы зашифрованы. Ключ к ним открывается только вашим паролем — администратор и владелец сервера их не видят. Через 30 дней после отправки формы чеки удаляются с сервера навсегда.",
+      forms:"Все чеки собираются в claim-форму — настоящую таблицу по официальному шаблону. Её можно посмотреть или скачать черновиком в любой момент.",
+      send:"Когда все чеки собраны, откройте форму и нажмите «Отправить». Появятся кнопки: скачать всё одним ZIP, отдельно Excel-форму и чеки или сразу отправить по почте.",
+      snap:["Загрузите чек","Выберите фото, скриншот или PDF чека — или просто перетащите файлы в окно. Приложение само прочитает сумму, дату и продавца."]},
+    en:{priv:"Your receipts and forms are encrypted. Only your password opens the key — the app admin and the server owner cannot see them. 30 days after a form is sent, its receipts are deleted from the server for good.",
+      forms:"Receipts are collected into a claim form — a real sheet based on the official template. You can view it or download a draft at any time.",
+      send:"When all receipts are in, open the form and tap Send. Then download everything as one ZIP, the Excel form and receipts separately, or send them by email right away.",
+      snap:["Upload a receipt","Choose a photo, screenshot or PDF of the receipt — or just drag files into the window. The app reads the amount, date and vendor itself."]},
+    uk:{priv:"Ваші чеки й форми зашифровані. Ключ до них відкривається лише вашим паролем — адміністратор і власник сервера їх не бачать. Через 30 днів після надсилання форми чеки видаляються з сервера назавжди.",
+      forms:"Усі чеки збираються в claim-форму — справжню таблицю за офіційним шаблоном. Її можна переглянути або завантажити чернеткою будь-коли.",
+      send:"Коли всі чеки зібрані, відкрийте форму й натисніть «Надіслати». З’являться кнопки: завантажити все одним ZIP, окремо Excel-форму й чеки або одразу надіслати поштою.",
+      snap:["Завантажте чек","Виберіть фото, скриншот або PDF чека — або просто перетягніть файли у вікно. Застосунок сам прочитає суму, дату й продавця."]}};
+  Object.keys(W).forEach(l=>{ const X=TX[l], w=W[l]; if(!X) return; X.privacy=w.priv; X.formsInfo=w.priv.split(". ")[0]+".";
+    X.guide=(X.guide||[]).map((g,i)=> i===0&&g.sel==="" ? Object.assign({},g,{p:w.priv}) : g.sel==="#hForms" ? Object.assign({},g,{p:w.forms}) : g.sel===".hero" ? Object.assign({},g,{p:w.send})
+      : g.sel==="#dock .cta" && DESKTOP ? Object.assign({},g,{h:w.snap[0],p:w.snap[1]}) : g); });
+}
 /* ===================== BOOT ===================== */
 /* ---------- ZIP on request ---------- */
 /* The bot may only write to people who allowed it (pressed Start). Ask Telegram for permission when needed. */
@@ -1948,13 +2266,13 @@ function openSheet(formId, recsIn){
   const el=document.createElement("div"); el.className="sheetv"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true");
   el.innerHTML=`<div class="sbar"><button type="button" class="round" id="svClose" aria-label="${esc(t.backBtn)}">${IC.close}</button>
       <div class="ttl"><b>${esc(f.title)}</b><span>${live?`<span class="livedot"></span>${t.sheetLive}`:t.sentOn+" "+esc(niceDateTime(f.sent))} · ${INFB.replace('class="infb"','class="infb" style="width:18px;height:18px"')}${t.sheetPrivate}</span></div>
-      ${live&&recs.length?`<button type="button" class="xbtn" id="svSend">${IC.send}${t.sheetXlsx}</button>`:""}</div>
+      ${live&&recs.length?`<button type="button" class="xbtn" id="svSend">${IC.send}${WEB?t.draftXlsx:t.sheetXlsx}</button>`:""}</div>
     <div class="grid"></div>
     <div class="tabs">${tabs.map(n=>`<button type="button" data-tab="${n}">Currency ${n}${byTab[n]?" · "+code3(byTab[n][0].currency):""}</button>`).join("")}</div>`;
   document.body.appendChild(el); document.body.style.overflow="hidden";
   const close=()=>{ el.remove(); document.body.style.overflow=""; if(tg&&tg.BackButton) try{ tg.BackButton.offClick(close); }catch(e){} };
   el.querySelector("#svClose").onclick=close;
-  const sb=el.querySelector("#svSend"); if(sb) sb.onclick=()=>sendPreview(formId);
+  const sb=el.querySelector("#svSend"); if(sb) sb.onclick=()=>WEB?dlDo(formId,"xlsx",sb):sendPreview(formId);
   el.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ cur=+b.dataset.tab; haptic(); draw(); });
   if(tg&&tg.BackButton) try{ tg.BackButton.show(); tg.BackButton.onClick(close); }catch(e){}
   draw(); haptic();
@@ -2006,6 +2324,7 @@ function cloudSet(k,v){ return new Promise((res,rej)=>{ try{ tg.CloudStorage.set
 const keyOk = v => /^[A-Za-z0-9+/]{43}=$/.test(v||"");
 async function loadKey(){
   if(DEMO) return "";
+  if(WEB){ const c=webCreds(); if(!c || !keyOk(c.ek)) throw new Error("WEB_LOGIN"); return c.ek; }   // unlocked with the password at sign-in
   const cloud = !!(tg && tg.CloudStorage && (!tg.isVersionAtLeast || tg.isVersionAtLeast("6.9")));
   const local = load("ek","");
   if(cloud){
@@ -2020,7 +2339,8 @@ async function loadKey(){
   const k=btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(32)))); store("ek",k); return k;
 }
 async function boot(){
-  try{ S.ek = await loadKey(); }catch(e){ S.error="KEY_STORE"; S.screen="error"; render(); return; }
+  if(WEB && !webCreds()){ webForget(); S.screen="auth"; render(); return; }
+  try{ S.ek = await loadKey(); }catch(e){ if(WEB){ webForget(); S.screen="auth"; render(); return; } S.error="KEY_STORE"; S.screen="error"; render(); return; }
   const snap=load("snap",null);
   if(snap && snap.user && snap.user.status==="active" && !DEMO){ S.user=snap.user; applySnap(snap); S.screen="home"; render(); }   // instant first paint
   try{
@@ -2037,6 +2357,7 @@ async function boot(){
     if(!snap || S.screen==="home" || S.screen==="pending") { S.screen = S.screen==="pending"?"home":S.screen; render(); }
     else if(["home","forms"].includes(S.screen)) render();
   }catch(e){
+    if(WEB && /WEB_SESSION/.test(e.message)) return;   // api() already went back to the sign-in screen
     if(/PENDING/.test(e.message)){ S.screen="pending"; render(); return; }
     if(/KEY_MISMATCH|NO_KEY|BAD_KEY/.test(e.message)){ store("snap",null); S.receipts=[]; S.forms=[]; S.error=e.message; S.screen="error"; render(); return; }
     if(S.user && snap) { toast(T().err+": "+e.message); return; }   // keep working from memory
@@ -2064,7 +2385,29 @@ function setMono(on){ document.documentElement.classList.toggle("mono",on); $("#
 /* Telegram's own top bar (Back · title · ⋯) and bottom area follow the app theme */
 function tgColors(){ if(!tg) return; const c=document.documentElement.classList.contains("mono")?"#0D0E10":"#F1F2F4";
   try{ tg.setHeaderColor(c); }catch(e){} try{ tg.setBackgroundColor(c); }catch(e){} try{ tg.setBottomBarColor && tg.setBottomBarColor(c); }catch(e){} }
-setMono(!!load("mono",false)); $("#monoBtn").onclick=()=>setMono(!document.documentElement.classList.contains("mono"));
+setMono(!!load("mono",false));
+let themeBusy=false;
+function switchTheme(){
+  if(themeBusy) return;
+  const root=document.documentElement, on=!root.classList.contains("mono");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ setMono(on); return; }
+  if(!document.startViewTransition){
+    root.classList.add("themefade"); setMono(on);
+    setTimeout(()=>root.classList.remove("themefade"),500); return;
+  }
+  themeBusy=true;
+  const r=$("#monoBtn").getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  root.classList.add("theming");
+  const vt=document.startViewTransition(()=>setMono(on));
+  vt.ready.then(()=>{
+    root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${end}px at ${x}px ${y}px)`]},
+      {duration:560,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"});
+  }).catch(()=>{});
+  vt.finished.finally(()=>{ root.classList.remove("theming"); themeBusy=false; });
+}
+$("#monoBtn").onclick=switchTheme;
 $("#langBtn").onclick=()=>{ haptic(); openLangPicker(); };
 if(tg){
   tg.ready(); tg.expand();
