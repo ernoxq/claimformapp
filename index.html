@@ -2083,7 +2083,7 @@ function vAuth(m){
   };
   if(!DEMO) setTimeout(()=>{ const f=$(A.mode==="login"&&A.email?"#auP":A.step===2?"#auC":"#auE"); if(f && DESKTOP) f.focus(); },80);
 }
-function webIn(c, remember){ webSave(c, remember); store("lastEmail",c.email); S.auth=null; S.ek=c.ek; haptic("success"); S.screen="pending"; render(); boot(); }
+function webIn(c, remember){ webSave(c, remember); store("lastEmail",c.email); S.auth=null; S.ek=c.ek; haptic("success"); S.screen="pending"; render(); $("#main").innerHTML=`<div class="empty"><span class="spin"></span></div>`; boot(); }
 async function webLogout(){ const c=webCreds(); try{ if(c) await api("accLogout",{session:c.ws}); }catch(e){} webForget(); S.screen="auth"; render(); }
 
 /* profile → account (web) / web version (Telegram) */
