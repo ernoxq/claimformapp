@@ -460,6 +460,40 @@ html.web .dock .pillbar{max-width:688px}
 .dropov[hidden]{display:none}
 .dropov div{background:var(--card);color:var(--ink);border-radius:28px;padding:34px 44px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:18px;border:3px dashed var(--line)}
 .dropov svg{width:40px;height:40px}
+
+/* Mac / desktop browser: the phone column + a receipt panel on the right (variant C) */
+#insp{display:none}
+@media (min-width:1080px){
+  html.split main{max-width:592px;margin:0 0 0 calc(50% - 502px)}
+  html.split #insp{display:block;position:fixed;top:76px;left:calc(50% + 102px);width:400px;max-height:calc(100vh - 96px);overflow:auto;z-index:4;padding:4px 4px 16px;scrollbar-width:thin}
+  html.split .dock{left:calc(50% - 502px);right:auto;width:592px}
+  html.split .top{width:592px;margin-left:calc(50% - 502px)}
+  html.split.inwiz .shotwrap .shot{display:none}
+}
+#insp .ipanel{display:flex;flex-direction:column;gap:14px;padding:20px}
+#insp .ihead{display:flex;align-items:center;gap:10px}
+#insp .ihead h2{flex:1;min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#insp .ihead .round{width:36px;height:36px;box-shadow:none;background:var(--tile)}
+#insp .ihead .round svg{width:16px;height:16px}
+#insp .ishot{border:0;padding:0;width:100%;min-height:180px;max-height:32vh;border-radius:18px;background:var(--tile);overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in;position:relative;color:var(--muted);font-weight:700;font-size:13px}
+#insp .ishot img{display:block;max-width:100%;max-height:32vh;object-fit:contain}
+#insp .ishot.none{cursor:default;flex-direction:column;gap:10px;min-height:140px}
+#insp .ishot .zoomtag{position:absolute;right:10px;bottom:10px;background:rgba(17,18,20,.72);color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+#insp .iamt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#insp .iamt b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+#insp .igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#insp .ifld{background:var(--tile);border-radius:14px;padding:9px 12px;min-width:0}
+#insp .ifld.w{grid-column:1/-1}
+#insp .ifld .k{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+#insp .ifld .v{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#insp .ikeys{font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+#insp .idrop{width:100%;border:2px dashed var(--line);background:var(--card);border-radius:var(--r-xl);padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;cursor:pointer;color:var(--ink)}
+#insp .idrop:hover{border-color:var(--muted)}
+#insp .idrop .tile{width:64px;height:64px;border-radius:20px;background:var(--lime);color:var(--on-lime);display:flex;align-items:center;justify-content:center}
+#insp .idrop .tile svg{width:26px;height:26px}
+#insp .idrop b{font-size:17px}
+#insp .ihint{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);text-align:center;padding:0 16px}
+.lrow.sel{background:var(--tile);box-shadow:inset 0 0 0 2px var(--ink)}
 </style>
 </head>
 <body>
@@ -475,6 +509,7 @@ html.web .dock .pillbar{max-width:688px}
   </div>
 </header>
 <main id="main"></main>
+<aside id="insp" hidden aria-label="Receipt"></aside>
 <div class="dock" id="dock" hidden><div class="pillbar" id="dockInner"></div></div>
 <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
 <input id="fileInputGallery" type="file" accept="image/*,application/pdf" multiple hidden>
@@ -483,7 +518,7 @@ html.web .dock .pillbar{max-width:688px}
 <script>
 /* ===================== CONFIG ===================== */
 // Paste your Apps Script Web App URL here after deployment (see SETUP.md).
-const APP_VERSION = "2026-12-05g";   // change on every release: open copies of the app update themselves
+const APP_VERSION = "2026-12-06a";   // change on every release: open copies of the app update themselves
 const CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbx_L1cDtJ2NodEm2vqIFcig9fc5l1qz4YVxHVPr7i2wTNoiEGETq2egNM-0MHox5JDCzA/exec" };
 
 const LISTS = {"currencies": ["US Dollar (USD)", "Euro (EUR)", "Yen (JPY)", "Pound Sterling (GBP)", "Yuan Renminbi (CNY)", "Australian Dollar (AUD)", "Canadian Dollar (CAD)", "Swiss Franc (CHF)", "Hong Kong Dollar (HKD)", "Singapore Dollar (SGD)", "ADB Unit of Account (XUA)", "Afghani (AFN)", "Algerian Dinar (DZD)", "Argentine Peso (ARS)", "Armenian Dram (AMD)", "Aruban Florin (AWG)", "Azerbaijan Manat (AZN)", "Bahamian Dollar (BSD)", "Bahraini Dinar (BHD)", "Baht (THB)", "Balboa (PAB)", "Barbados Dollar (BBD)", "Belarusian Ruble (BYN)", "Belize Dollar (BZD)", "Bermudian Dollar (BMD)", "Bolivar (VED)", "Bolivar (VEF)", "Boliviano (BOB)", "Brazilian Real (BRL)", "Brunei Dollar (BND)", "Burundi Franc (BIF)", "Cabo Verde Escudo (CVE)", "Caribbean Guilder (XCG)", "Cayman Islands Dollar (KYD)", "CFA Franc BCEAO (XOF)", "CFA Franc BEAC (XAF)", "CFP Franc (XPF)", "Chilean Peso (CLP)", "Colombian Peso (COP)", "Comorian Franc (KMF)", "Congolese Franc (CDF)", "Convertible Mark (BAM)", "Costa Rican Colon (CRC)", "Czech Koruna (CZK)", "Córdoba Oro (NIO)", "Dalasi (GMD)", "Danish Krone (DKK)", "Denar (MKD)", "Djibouti Franc (DJF)", "Dobra (STN)", "Dominican Peso (DOP)", "Dong (VND)", "East Caribbean Dollar (XCD)", "Egyptian Pound (EGP)", "El Salvador Colon (SVC)", "Ethiopian Birr (ETB)", "Falkland Islands Pound (FKP)", "Fiji Dollar (FJD)", "Forint (HUF)", "Ghana Cedi (GHS)", "Gibraltar Pound (GIP)", "Gourde (HTG)", "Guarani (PYG)", "Guinea Franc (GNF)", "Guyana Dollar (GYD)", "Hryvnia (UAH)", "Iceland Krona (ISK)", "Indian Rupee (INR)", "Iraqi Dinar (IQD)", "Jamaican Dollar (JMD)", "Jordanian Dinar (JOD)", "Kenyan Shilling (KES)", "Kina (PGK)", "Kip (LAK)", "Kuwaiti Dinar (KWD)", "Kwacha (MWK)", "Kwanza (AOA)", "Kyat (MMK)", "Lari (GEL)", "Lebanese Pound (LBP)", "Lek (ALL)", "Lempira (HNL)", "Leone (SLE)", "Liberian Dollar (LRD)", "Libyan Dinar (LYD)", "Lilangeni (SZL)", "Loti (LSL)", "Malagasy Ariary (MGA)", "Malaysian Ringgit (MYR)", "Mauritius Rupee (MUR)", "Mexican Peso (MXN)", "Mexican UDI (MXV)", "Moldovan Leu (MDL)", "Moroccan Dirham (MAD)", "Mozambique Metical (MZN)", "Mvdol (BOV)", "Naira (NGN)", "Nakfa (ERN)", "Namibia Dollar (NAD)", "Nepalese Rupee (NPR)", "New Israeli Sheqel (ILS)", "New Taiwan Dollar (TWD)", "New Zealand Dollar (NZD)", "Ngultrum (BTN)", "Norwegian Krone (NOK)", "Nuevo Sol (PEN)", "Omani Rial (OMR)", "Ouguiya (MRU)", "Pakistan Rupee (PKR)", "Pataca (MOP)", "Pa'anga (TOP)", "Peso Convertible (CUC)", "Peso Uruguayo (UYU)", "Philippine Peso (PHP)", "Pula (BWP)", "Qatari Rial (QAR)", "Quetzal (GTQ)", "Rand (ZAR)", "Riel (KHR)", "Romanian Leu (RON)", "Rufiyaa (MVR)", "Rupiah (IDR)", "Rwanda Franc (RWF)", "Saint Helena Pound (SHP)", "Saudi Riyal (SAR)", "SDR (XDR)", "Serbian Dinar (RSD)", "Seychelles Rupee (SCR)", "Solomon Islands Dollar (SBD)", "Som (KGS)", "Somali Shilling (SOS)", "Somoni (TJS)", "South Sudanese Pound (SSP)", "Sri Lanka Rupee (LKR)", "Sucre (XSU)", "Sudanese Pound (SDG)", "Surinam Dollar (SRD)", "Swedish Krona (SEK)", "Syrian Pound (SYP)", "Taka (BDT)", "Tala (WST)", "Tanzanian Shilling (TZS)", "Tenge (KZT)", "Trinidad and Tobago Dollar (TTD)", "Tugrik (MNT)", "Tunisian Dinar (TND)", "Turkish Lira (TRY)", "Turkmenistan New Manat (TMT)", "UAE Dirham (AED)", "Uganda Shilling (UGX)", "Unidad de Fomento (CLF)", "Unidad de Valor Real (COU)", "Uruguay Peso en Unidades Indexadas (UYI)", "Uzbekistan Sum (UZS)", "Vatu (VUV)", "WIR Euro (CHE)", "WIR Franc (CHW)", "Won (KRW)", "Yemeni Rial (YER)", "Zambian Kwacha (ZMW)", "Zimbabwe Dollar (ZWL)", "Zloty (PLN)"], "programs": ["EAP - East Asia/Pacific", "EUR - Europe", "LAC - Latin America/Caribbean", "MENA - Middle East/North Africa", "NA - North America", "SA - South Asia", "SSA - Sub-Saharan Africa", "TRN - Translation", "AF - Afghanistan", "AX - Åland Islands", "AL - Albania", "DZ - Algeria", "AS - American Samoa", "AD - Andorra", "AO - Angola", "AI - Anguilla", "AQ - Antarctica", "AG - Antigua and Barbuda", "AR - Argentina", "AM - Armenia", "AW - Aruba", "AU - Australia", "AT - Austria", "AZ - Azerbaijan", "BS - Bahamas", "BH - Bahrain", "BD - Bangladesh", "BB - Barbados", "BY - Belarus", "BE - Belgium", "BZ - Belize", "BJ - Benin", "BM - Bermuda", "BT - Bhutan", "BO - Bolivia (Plurinational State of)", "BQ - Bonaire, Sint Eustatius and Saba", "BA - Bosnia and Herzegovina", "BW - Botswana", "BV - Bouvet Island", "BR - Brazil", "IO - British Indian Ocean Territory", "BN - Brunei Darussalam", "BG - Bulgaria", "BF - Burkina Faso", "BI - Burundi", "CV - Cabo Verde", "KH - Cambodia", "CM - Cameroon", "CA - Canada", "IC - Canary Islands", "KY - Cayman Islands", "CF - Central African Republic", "EA - Ceuta and Melilla", "TD - Chad", "CL - Chile", "CN - China", "CX - Christmas Island", "CC - Cocos (Keeling) Islands", "CO - Colombia", "KM - Comoros", "CG - Congo", "CD - Congo (the Democratic Republic of the)", "CK - Cook Islands", "CR - Costa Rica", "CI - Côte d'Ivoire", "HR - Croatia", "CU - Cuba", "CW - Curacao", "CY - Cyprus", "CZ - Czechia", "DK - Denmark", "DJ - Djibouti", "DM - Dominica", "DO - Dominican Republic", "EC - Ecuador", "EG - Egypt", "SV - El Salvador", "ENG - England", "GQ - Equatorial Guinea", "ER - Eritrea", "EE - Estonia", "SZ - Eswatini", "ET - Ethiopia", "FK - Falkland Islands (Malvinas)", "FO - Faroe Islands", "FJ - Fiji", "FI - Finland", "FR - France", "GF - French Guiana", "PF - French Polynesia", "TF - French Southern Territories", "GA - Gabon", "GM - Gambia", "GE - Georgia", "DE - Germany", "GH - Ghana", "GI - Gibraltar", "GR - Greece", "GL - Greenland", "GD - Grenada", "GP - Guadeloupe", "GU - Guam", "GT - Guatemala", "GG - Guernsey", "GN - Guinea", "GW - Guinea-Bissau", "GY - Guyana", "HT - Haiti", "HM - Heard Island and McDonald Islands", "VA - Holy See", "HN - Honduras", "HK - Hong Kong", "HU - Hungary", "IS - Iceland", "IN - India", "ID - Indonesia", "IR - Iran (Islamic Republic of)", "IQ - Iraq", "IE - Ireland", "IM - Isle of Man", "IL - Israel", "IT - Italy", "JM - Jamaica", "JP - Japan", "JE - Jersey", "JO - Jordan", "KZ - Kazakhstan", "KE - Kenya", "KI - Kiribati", "KP - Korea (the Democratic People's Republic of)", "KR - Korea (the Republic of)", "XK - Kosovo", "KW - Kuwait", "KG - Kyrgyzstan", "LA - Lao, People's Democratic Republic", "LV - Latvia", "LB - Lebanon", "LS - Lesotho", "LR - Liberia", "LY - Libya", "LI - Liechtenstein", "LT - Lithuania", "LU - Luxembourg", "MO - Macao", "MG - Madagascar", "MW - Malawi", "MY - Malaysia", "MV - Maldives", "ML - Mali", "MT - Malta", "MH - Marshall Islands", "MQ - Martinique", "MR - Mauritania", "MU - Mauritius", "YT - Mayotte", "MX - Mexico", "FM - Micronesia (Federated States of)", "MD - Moldova (the Republic of)", "MC - Monaco", "MN - Mongolia", "ME - Montenegro", "MS - Montserrat", "MA - Morocco", "MZ - Mozambique", "MM - Myanmar", "NA - Namibia", "NR - Nauru", "NP - Nepal", "NL - Netherlands", "NC - New Caledonia", "NZ - New Zealand", "NI - Nicaragua", "NE - Niger", "NG - Nigeria", "NU - Niue", "NF - Norfolk Island", "NIR - Northern Ireland", "MP - Northern Mariana Islands", "MK - North Macedonia", "NO - Norway", "OM - Oman", "PK - Pakistan", "PW - Palau", "PS - Palestine (State of)", "PA - Panama", "PG - Papua New Guinea", "PY - Paraguay", "PE - Peru", "PH - Philippines", "PN - Pitcairn", "PL - Poland", "PT - Portugal", "PR - Puerto Rico", "QA - Qatar", "RE - Réunion", "RO - Romania", "RU - Russian Federation", "RW - Rwanda", "BL - Saint Barthélemy", "SH - Saint Helena, Ascension and Tristan da Cunha", "KN - Saint Kitts and Nevis", "LC - Saint Lucia", "MF - Saint Martin (French part)", "PM - Saint Pierre and Miquelon", "VC - Saint Vincent and the Grenadines", "WS - Samoa", "SM - San Marino", "ST - Sao Tome and Principe", "SA - Saudi Arabia", "SCT - Scotland", "SN - Senegal", "RS - Serbia", "SC - Seychelles", "SL - Sierra Leone", "SG - Singapore", "SX - Sint Maarten (Dutch part)", "SK - Slovakia", "SI - Slovenia", "SB - Solomon Islands", "SO - Somalia", "ZA - South Africa", "GS - South Georgia and the South Sandwich Islands", "SS - South Sudan", "ES - Spain", "LK - Sri Lanka", "SD - Sudan", "SR - Suriname", "SJ - Svalbard and Jan Mayen", "SE - Sweden", "CH - Switzerland", "SY - Syrian Arab Republic", "TW - Taiwan (Province of China)", "TJ - Tajikistan", "TZ - Tanzania, the United Republic of", "TH - Thailand", "TL - Timor-Leste", "TG - Togo", "TK - Tokelau", "TO - Tonga", "TT - Trinidad and Tobago", "TN - Tunisia", "TR - Türkiye", "TM - Turkmenistan", "TC - Turks and Caicos Islands", "TV - Tuvalu", "UG - Uganda", "UA - Ukraine", "AE - United Arab Emirates", "GB - United Kingdom", "US - United States", "UM - United States Minor Outlying Islands", "UY - Uruguay", "UZ - Uzbekistan", "VU - Vanuatu", "VE - Venezuela (Bolivarian Republic of)", "VN - Viet Nam", "VG - Virgin Islands, British", "VI - Virgin Islands (U.S.)", "WLS - Wales", "WF - Wallis and Futuna Islands", "EH - Western Sahara", "YE - Yemen", "ZM - Zambia", "ZW - Zimbabwe"], "departments": ["FMS - Field Ministry Support", "EAP - East Asia/Pacific", "EUR - Europe", "LAC - Latin America/Caribbean", "MENA - Middle East/North Africa", "NA - North America", "SA - South Asia", "SSA - Sub-Saharan Africa"], "gl": ["8125 - Contract Labor", "8120 - Operations", "8110 - Training", "8115 - Shepherding", "8135 - Growth", "8130 - Lesson Printing & Distribution", "8140 - Regional Servant's Team", "7305 - Ambassador Expenses", "7235 - Credit Card Fees", "7240 - Foreign Currency Exchange Fees"], "classes": ["CBSI - Other", "ADT - Adult", "NXG - C&Y", "SPK - Spoken CBS", "CCT - CBS Connect", "IPB - Prison"], "expenseTypes": ["Airfare", "Ground Transportation", "Visas and other related expenses", "Lodging", "Meals", "Printing", "Contract Labor", "Conference Fees"]};
@@ -907,6 +942,7 @@ function render(){
   let ghost=null;
   if(nav && !first && !S._noAnim && !REDUCED() && !document.hidden && m.animate){ endNav(); ghost=makeGhost(m,dir<0?4:2); }
   ({ home:vHome, wizard:vWizard, forms:vForms, form:vFormDetail, templates:vTemplates, profile:vProfile, pending:vPending, error:vError, auth:vAuth })[S.screen](m);
+  renderInsp();
   if(!nav) return;
   S._navKey=key; S._navDepth=depth; if(S._noAnim) return;
   if(first){ if(!REDUCED()){ m.classList.add("first"); setTimeout(()=>m.classList.remove("first"),1200); } return; }
@@ -1645,7 +1681,7 @@ function step4(m){
   const as=$("#addShot"); if(as) as.onclick=()=>attachPhoto(d);
   const rs=$("#replShot"); if(rs) rs.onclick=()=>attachPhoto(d);
   if(!d._img && d.photo_id && !d._imgTried){ d._imgTried=true;
-    api("photo",{id:d.photo_id}).then(j=>{ d._img="data:"+j.mime+";base64,"+j.b64; }).catch(()=>{ d._imgFail=true; }).finally(()=>{ if(S.draft===d && S.step===4 && !S.editField){ const y=window.scrollY; step4($("#main")); window.scrollTo(0,y); } }); }
+    api("photo",{id:d.photo_id}).then(j=>{ d._img="data:"+j.mime+";base64,"+j.b64; }).catch(()=>{ d._imgFail=true; }).finally(()=>{ renderInsp(); if(S.draft===d && S.step===4 && !S.editField){ const y=window.scrollY; step4($("#main")); window.scrollTo(0,y); } }); }
   m.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{ const f=b.dataset.ef; if(f==="step2"){ S.editField=null; S.returnTo4=true; S.step=2; render(); window.scrollTo(0,0); return; } S.editField=f; const y=window.scrollY; step4(m); window.scrollTo(0,y); const i=$("#efIn"); if(i) try{ i.focus(); }catch(e){} });
   const efNo=$("#efNo"); if(efNo) efNo.onclick=()=>{ S.editField=null; step4(m); };
   const efOk=$("#efOk"); if(efOk) efOk.onclick=async()=>{
@@ -2083,6 +2119,77 @@ if(DESKTOP) ["ru","en","uk"].forEach(l=>TX[l].snapShort=TX[l].upS);
 if(DESKTOP){ TX.ru.emptyList="Пока нет чеков. Загрузите первый или перетащите файлы в окно — приложение само прочитает сумму, дату и продавца.";
   TX.en.emptyList="No receipts yet. Upload the first one or drag files into the window — the app reads the amount, date and vendor itself.";
   TX.uk.emptyList="Поки немає чеків. Завантажте перший або перетягніть файли у вікно — застосунок сам прочитає суму, дату й продавця."; }   // on a computer the main button opens the file picker
+
+
+/* ---------- Mac / desktop: phone column + receipt panel on the right (variant C) ----------
+   A click on a receipt shows it in the panel (photo + every field); double click or Enter opens the editor.
+   ↑ ↓ move between receipts, Esc closes the panel. Phones and Telegram never get this. */
+Object.assign(TX.ru,{ inDrop:"Перетащите чеки сюда", inDropD:"или нажмите, чтобы выбрать файлы — можно сразу несколько. Приложение само прочитает сумму, дату и продавца.", inHint:"Нажмите на чек в списке — здесь появятся фото и все поля.", inKeys:"Двойной щелчок или Enter — изменить · ↑ ↓ — соседний чек · Esc — закрыть", inNoPhoto:"У этого чека нет фото", inEdit:"Изменить", inPhoto:"Фото чека", inRow:n=>`Чек ${n}` });
+Object.assign(TX.en,{ inDrop:"Drop receipts here", inDropD:"or click to choose files — several at once is fine. The app reads the amount, date and vendor itself.", inHint:"Click a receipt in the list to see its photo and every field here.", inKeys:"Double-click or Enter — edit · ↑ ↓ — next receipt · Esc — close", inNoPhoto:"This receipt has no photo", inEdit:"Edit", inPhoto:"Receipt photo", inRow:n=>`Receipt ${n}` });
+Object.assign(TX.uk,{ inDrop:"Перетягніть чеки сюди", inDropD:"або натисніть, щоб вибрати файли — можна одразу кілька. Застосунок сам прочитає суму, дату й продавця.", inHint:"Натисніть на чек у списку — тут з’являться фото й усі поля.", inKeys:"Подвійний клік або Enter — змінити · ↑ ↓ — сусідній чек · Esc — закрити", inNoPhoto:"У цього чека немає фото", inEdit:"Змінити", inPhoto:"Фото чека", inRow:n=>`Чек ${n}` });
+const PHOTO={};
+function splitOn(){ return DESKTOP && ({home:1,form:1,wizard:1})[S.screen] && innerWidth>=1080; }
+function inspPhoto(pid){ const v=PHOTO[pid]; if(v) return v==="loading"?null:v;
+  PHOTO[pid]="loading"; api("photo",{id:pid}).then(j=>{ PHOTO[pid]="data:"+j.mime+";base64,"+j.b64; }).catch(()=>{ PHOTO[pid]="fail"; }).finally(renderInsp); return null; }
+function inspRows(){ return [...document.querySelectorAll("#main [data-edit]")]; }
+function inspFind(id){ id=String(id); const r=S.receipts.find(x=>String(x.id)===id); if(r) return {r,live:true};
+  const x=S.formRows && (S.formRows.rows||[]).find(x=>String(x.id)===id); return x?{r:x,live:false}:null; }
+function markSel(){ inspRows().forEach(b=>{ const on=S.sel && b.dataset.edit===String(S.sel); b.classList.toggle("sel",!!on); b.setAttribute("aria-pressed",on?"true":"false"); }); }
+function selectReceipt(id){ S.sel=id; S._delAsk=false; renderInsp(); const b=inspRows().find(x=>x.dataset.edit===String(id)); if(b) b.scrollIntoView({block:"nearest"}); }
+function shotHtml(img,pid,t){
+  if(img && img!=="fail") return `<button type="button" class="ishot" id="iShot" aria-label="${esc(t.zoomPhoto)}"><img src="${img}" alt=""><span class="zoomtag">${t.zoomPhoto}</span></button>`;
+  if(pid && img!=="fail") return `<div class="ishot none"><span class="spin"></span></div>`;
+  return `<div class="ishot none"><span class="tile" style="width:48px;height:48px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center">${IC.receipt}</span>${t.inNoPhoto}</div>`; }
+function renderInsp(){
+  const a=$("#insp"); if(!a) return; const H=document.documentElement, on=splitOn();
+  H.classList.toggle("split",!!on); H.classList.toggle("inwiz",!!on && S.screen==="wizard");
+  if(!on){ a.hidden=true; a.innerHTML=""; return; }
+  a.hidden=false; const t=T();
+  if(S.screen==="wizard"){ const d=S.draft||{};
+    const img = d._img || (d.photo_id ? (d._imgFail?"fail":inspPhoto(d.photo_id)) : null);
+    a.innerHTML=`<div class="card ipanel"><div class="ihead"><h2>${esc(d.vendor||t.inPhoto)}</h2></div>${d._reading&&!img?`<div class="ishot none"><span class="spin"></span></div>`:shotHtml(img,d.photo_id,t)}</div>`;
+    const sh=$("#iShot"); if(sh) sh.onclick=()=>openViewer(img); return; }
+  const f=inspFind(S.sel||"");
+  if(!f){ S.sel=null; const has=inspRows().length, fm=S.screen==="form"?formById(S.formId):null, can=!fm || fm.status==="open";
+    a.innerHTML = can ? `<button type="button" class="idrop" id="iDrop"><span class="tile">${IC.image}</span><b>${t.inDrop}</b><span class="muted small" style="font-weight:600">${t.inDropD}</span></button>${has?`<div class="ihint">${t.inHint}</div>`:""}`
+      : (has?`<div class="ihint">${t.inHint}</div>`:"");
+    const dz=$("#iDrop"); if(dz) dz.onclick=()=>{ if(fm){ S.pendingForm={id:fm.id}; store("lastForm",fm.id); pickFile("gallery"); } else chooseForm("gallery"); };
+    markSel(); return; }
+  const r=f.r, cc=code3(r.currency), pid=r.photo_id, img=pid?inspPhoto(pid):null, n=r.n || (inspRows().findIndex(b=>b.dataset.edit===String(r.id))+1) || "";
+  const fld=(k,v,w)=>`<div class="ifld${w?" w":""}"><span class="k">${k}</span><span class="v">${esc(v||"—")}</span></div>`;
+  const rate = cc!=="USD" && +r.amount && +r.amount_usd ? ` · ${fmt(r.amount/r.amount_usd,4)} ${cc} = $1` : "";
+  a.innerHTML=`<div class="card ipanel">
+    <div class="ihead"><h2>${n?esc(t.inRow(n))+" · ":""}${esc(r.vendor)}</h2><button type="button" class="round" id="iClose" aria-label="${esc(t.close||"Close")}">${IC.close}</button></div>
+    ${shotHtml(img,pid,t)}
+    <div class="iamt"><b class="num">${fmt(r.amount)} ${cc}</b><span class="muted num" style="font-weight:800">$${fmt(r.amount_usd)}</span></div>
+    ${rate?`<div class="note" style="margin-top:-6px;background:var(--mint);color:var(--mint-ink);font-weight:700"><span class="num">${esc(rate.slice(3))}</span></div>`:""}
+    ${f.live?(S._delAsk?`<div class="stack"><div class="note bad">${t.confirmDel}</div><div class="row"><button type="button" class="btn light grow" id="iDelNo">${t.cancel}</button><button type="button" class="btn danger grow" id="iDelYes">${t.yesDel}</button></div></div>`
+      :`<div class="row"><button type="button" class="btn light" id="iDel" style="background:var(--bad-soft);color:var(--bad)">${t.del}</button><button type="button" class="btn grow" id="iEdit">${IC.pen.replace("<svg","<svg width=\"18\" height=\"18\"")} ${t.inEdit}</button></div>`):""}
+    <div class="igrid">${fld("Payment Date",niceDateY(r.payment_date))}${fld("GL Code",r.gl)}${fld("Expense Type",r.expense_type)}${fld("Program Code",r.program)}${fld("Class Code",r.class)}${fld("Department",r.department)}${fld("Business Purpose",r.purpose,1)}${r.note?fld(t.items,r.note,1):""}</div>
+    <div class="ikeys">${f.live?t.inKeys:t.inKeys.split(" · ").slice(1).join(" · ")}</div>
+  </div>`;
+  $("#iClose").onclick=()=>{ S.sel=null; renderInsp(); };
+  const sh=$("#iShot"); if(sh) sh.onclick=()=>openViewer(img);
+  const ed=$("#iEdit"); if(ed) ed.onclick=()=>openReceipt(r.id);
+  const dl=$("#iDel"); if(dl) dl.onclick=()=>{ S._delAsk=true; renderInsp(); };
+  const dn=$("#iDelNo"); if(dn) dn.onclick=()=>{ S._delAsk=false; renderInsp(); };
+  const dy=$("#iDelYes"); if(dy) dy.onclick=async()=>{ dy.disabled=true; dy.innerHTML=`<span class="spin"></span>`;
+    try{ await api("deleteReceipt",{id:r.id}); S.receipts=S.receipts.filter(x=>x.id!==r.id); saveSnap(); toast(t.deleted); S.sel=null; S._delAsk=false; render(); syncForm(r.form_id); }
+    catch(e){ toast(e.message); S._delAsk=false; renderInsp(); } };
+  markSel();
+}
+if(DESKTOP){
+  const mn=$("#main");
+  mn.addEventListener("click",e=>{ if(!splitOn() || S.screen==="wizard") return; const b=e.target.closest("[data-edit]"); if(!b) return; e.stopPropagation(); e.preventDefault(); selectReceipt(b.dataset.edit); },true);
+  mn.addEventListener("dblclick",e=>{ if(!splitOn() || S.screen==="wizard") return; const b=e.target.closest("[data-edit]"); if(b && inspFind(b.dataset.edit) && inspFind(b.dataset.edit).live) openReceipt(b.dataset.edit); });
+  new MutationObserver(()=>{ if(splitOn()) markSel(); }).observe(mn,{childList:true});
+  addEventListener("resize",()=>{ const was=document.documentElement.classList.contains("split"); if(!!splitOn()!==was) renderInsp(); });
+  document.addEventListener("keydown",e=>{ if(!splitOn() || S.screen==="wizard" || TEXTY(document.activeElement) || e.metaKey || e.ctrlKey || e.altKey || $(".chooser,.viewer,.guide")) return;
+    const L=inspRows(); if(!L.length) return; const i=L.findIndex(b=>b.dataset.edit===String(S.sel));
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); const j=i<0?(e.key==="ArrowDown"?0:L.length-1):Math.min(L.length-1,Math.max(0,i+(e.key==="ArrowDown"?1:-1))); selectReceipt(L[j].dataset.edit); }
+    else if(e.key==="Escape" && S.sel){ S.sel=null; renderInsp(); }
+    else if(e.key==="Enter" && S.sel && (!document.activeElement || document.activeElement===document.body || document.activeElement.dataset.edit) && inspFind(S.sel) && inspFind(S.sel).live){ e.preventDefault(); openReceipt(S.sel); } });
+}
 
 /* ---------- crypto ---------- */
 const b64u8 = u8 => { let s=""; u8=new Uint8Array(u8); for(let i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s); };
