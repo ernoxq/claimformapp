@@ -934,8 +934,113 @@ TX.sk = {
   wbTitle:"Webová verzia", wbOff:"Otvorte si vyúčtovania aj v počítači: nastavte si e-mail a heslo.", wbOn:e=>"Zapnutá: "+e, wbSet:"Nastaviť e-mail a heslo", wbChange:"Zmeniť e-mail alebo heslo", wbDone:"Hotovo. Prihláste sa na webe týmto e-mailom a heslom", wbSite:"Web:",
   inDrop:"Presuňte doklady sem", inDropD:"alebo kliknite a vyberte súbory, pokojne aj viac naraz. Aplikácia sama prečíta sumu, dátum a predajcu.", inHint:"Kliknite na doklad v zozname a tu uvidíte fotku a všetky polia.", inKeys:"Dvojklik alebo Enter: upraviť · ↑ ↓: ďalší doklad · Esc: zavrieť", inNoPhoto:"Tento doklad nemá fotku", inEdit:"Upraviť", inPhoto:"Fotka dokladu", inRow:n=>`Doklad ${n}`
 };
+/* ===================== SRPSKI (SR, latinica) ===================== */
+TX.sr = {
+  sub:"Field Expense Report FY 2026-27", demo:"Demo režim: čitanje računa je samo simulirano i ništa se ne čuva. Povežite server prema uputstvu.",
+  receipts:n=>`${n} ${plural(n,"račun","računa","računa")}`, snap:"Fotografiši račun", emptyList:"Još nema računa. Fotografišite prvi, a aplikacija će sama pročitati iznos, datum i prodavca.",
+  example:"primer",
+  s1:"Račun", s2:"Namena", s3:"Kurs", s4:"Provera", date:"Datum plaćanja", vendor:"Kome je plaćeno (prodavac)", amount:"Iznos", currency:"Valuta", items:"Šta je kupljeno", itemsPh:"Na primer: voda i keks za obuku",
+  checkAi:"Proverite polja. Kod žutih AI nije siguran.", lowConf:"proverite", ok:"ok",
+  next:"Dalje", cancel:"Otkaži",
+  qTpl:"Brzo: šablon", qCountry:"Za koju zemlju?", qGl:"Na šta je potrošeno?", qClass:"Koja služba?", qType:"Vrsta troška", qPurpose:"Ukratko: za šta je to bilo?",
+  otherCountry:"Druga zemlja…", searchCountry:"Pronađi zemlju ili region", searchCur:"Pronađi valutu",
+  purposePh:"Na primer: taksi do obuke za vođe u Novom Sadu",
+  toEnglish:"Prevedi na engleski", purposeEn:"Business Purpose (na engleskom, upisuje se u obrazac)",
+  advanced:"Department (obično EUR - Europe)",
+  rateTitle:"Kurs OANDA na dan plaćanja", rateFetching:"Preuzimam kurs OANDA…", rateManual:"Kurs (koliko jedinica valute za 1 USD)",
+  rateCheck:"Proveri na OANDA", inUsd:"U dolarima", rateErr:"Kurs nije mogao da se preuzme automatski. Otvorite OANDA i unesite ga ručno.",
+  formRow:"Ovako će red izgledati u obrascu", saveTpl:"Sačuvaj ove odgovore kao šablon", tplName:"Naziv šablona",
+  saved:"Račun je sačuvan u obračunu", deleted:"Obrisano", del:"Obriši", confirmDel:"Da li sigurno želite da obrišete ovaj račun?", yesDel:"Da, obriši",
+  w_future:"Datum je u budućnosti. Proverite ga.", w_60:d=>`Račun je star ${d} ${plural(d,"dan","dana","dana")}. Računovodstvo prihvata troškove u roku od 60 dana.`,
+  w_cyr:"Tekst u obrascu mora biti na engleskom.", w_names:"Za honorare i stipendije navedite imena ljudi u polju Business Purpose.",
+  w_trn:"Za prevođenje lekcija (TRN) Department je uvek FMS, a GL je 7275.", w_amb:"7305 je za putovanja ambasadora. Ako je trošak za određenu obuku ili štampu, bolje izaberite taj kod.",
+  w_7275:"7275 se koristi samo uz program TRN (fond za prevođenje).", w_notrecipe:"Izgleda da na fotografiji nije račun. Pažljivo proverite polja.",
+  fix:"Ispravi", req:"Popunite:",
+  reportDate:"Datum obračuna", rmDate:"Kurs OANDA na dan obračuna", rmDateD:"Jedan zvaničan kurs, računovodstvu je najlakši za proveru.",
+  rmAvg:"Prosek kurseva na dane kupovine", rmAvgD:"Ukupan iznos u USD tačno odgovara zbiru računa po njihovim kursevima.",
+  making:"Pripremam obrazac…",
+  tplTitle:"Šabloni", tplEmpty:"Još nema šablona. Možete ih sačuvati u poslednjem koraku dodavanja računa.", tplShared:"zajednički", tplMine:"moji",
+  profTitle:"Profil", pName:"Person to Reimburse (kao u bankovnom obrascu, latinicom)", pPrep:"Prepared by", pDept:"Podrazumevani Department", pProg:"Glavna zemlja u kojoj služite",
+  pSave:"Sačuvaj profil", users:"Korisnici", approve:"Odobri pristup", block:"Blokiraj",
+  pending:"Zahtev je poslat. Kada administrator odobri pristup, dobićete poruku na Telegramu.",
+  noPhoto:"bez fotografije", photo:"fotografija", err:"Greška", tryAgain:"Pokušaj ponovo",
+  gl:{"8110":["Obuka","Hrana, smeštaj, prevoz, materijali i prevodioci za obuku"],"8115":["Pastirska briga","Razvoj vođa, pokloni, Biblije, susreti vođa"],
+      "8120":["Operativni troškovi","Kancelarija, zakup, IT, Wi-Fi, kuriri, poštarina, kancelarijski materijal"],"8130":["Štampanje lekcija","Štampanje i distribucija lekcija, kupovina Biblija"],
+      "8135":["Rast","Konferencije van CBS-a, prezentacije, promocija, društvene mreže"],"8125":["Naknade za rad","Honorari i stipendije"],
+      "8140":["Regionalni tim (RST)","Troškovi RD/RST, projekti za ceo region"],"7305":["Ambasador","Putovanja i troškovi ambasadora"],
+      "7235":["Naknade za karticu","Ostale naknade banke ili kartice"],"7240":["Naknade za konverziju","Naknade za plaćanje u drugoj valuti"],
+      "7275":["Prevođenje materijala","Samo isplate prevodiocima iz fonda za prevođenje (TRN)"]},
+  cls:{"ADT":"Odrasli","NXG":"Deca i mladi","SPK":"Spoken CBS","CCT":"CBS Connect","CBSI":"Opšte / više programa","IPB":"Služba u zatvorima"},
+  et:{"Airfare":"Avio-karte","Ground Transportation":"Taksi, voz, autobus, gorivo","Visas and other related expenses":"Vize, dokumenta","Lodging":"Smeštaj","Meals":"Hrana","Printing":"Štampa","Contract Labor":"Isplate ljudima","Conference Fees":"Kotizacije za konferencije"},
+  region:"Ceo region",
+  langTitle:"Jezik aplikacije", fileS:"Iz datoteka", fileD:"PDF ili fotografija iz fascikle, preuzimanja ili e-pošte",
+  camLost:"Telefon je zatvorio aplikaciju dok je kamera bila otvorena (na Androidu se to dešava kada nema dovoljno memorije). Fotografišite račun običnom kamerom i dodajte ga preko opcije „Iz galerije“.",
+  nfWaiting:"Čeka prvi račun. Dodirnite da ga dodate", nfFirstSub:"Dodajte prvi račun. Obračun će se sačuvati zajedno s njim.", nfDiscard:"Odbaci ovaj novi obračun",
+  notDup:"Ovo su različiti računi", notDupDone:"U redu, ovo je zaseban račun", backBtn:"Nazad", sendShort:"Pošalji", sending:"Šaljem…", sendingD:"Sređujem obrazac i račune", sentTitle:"Obračun je poslat",
+  sentSoon:"Obrazac i svi računi uskoro stižu na Telegram.", goStep:i=>`Idi na korak ${i}`, exitQ:"Izaći bez čuvanja? Ovaj račun neće biti zabeležen.",
+  reopen:"Ponovo aktiviraj", reopenQ:"Obračun će ponovo biti aktivan: ispravite račune i dodajte fotografije, pa ga opet zatvorite i pošaljite. (Moguće u roku od 30 dana od slanja.)", reopenYes:"Aktiviraj", reopened:"Obračun je ponovo aktivan",
+  addPhoto:"Dodaj fotografiju računa", addPhotoD:"Fotografija, snimak ekrana ili PDF. Popunjena polja se ne menjaju", replacePhoto:"Zameni fotografiju", photoAdded:"Fotografija je dodata. Dodirnite Sačuvaj", zoomPhoto:"Uvećaj",
+  welcome:"Dobro došli! Vaš profil je spreman. Ime možete izmeniti u Profilu.", botCant:"Bot ne može da vam pošalje datoteke. Dozvolite mu da vam piše (ili ga otvorite i dodirnite Start), pa pokušajte ponovo.",
+  homeAdd:"Dodaj na početni ekran", homeAdded:"Aplikacija je na početnom ekranu ✓",
+  wTwins:x=>`Izgleda da je isti račun dodat dvaput: redovi ${x.replace(/ и /g," i ")}. Otvorite jedan od njih i obrišite ga.`,
+  netFail:"Veza se prekinula dok je AI čitao račun. Dodirnite „Ponovi“ ili sami popunite polja.", setDate:x=>`Postavi ${x}`,
+  dateFixed:(a,b)=>`AI je pročitao datum ${a}, ali je račun skorašnji, pa je postavljen ${b}. Uporedite ga sa računom.`, dateOld:a=>`Datum ${a} je prestar ili je u budućnosti. Godina je verovatno pogrešno pročitana. Proverite račun.`,
+  missed:a=>`Preskočili ste: ${a.join(" · ")}. Izaberite da biste nastavili.`, dupShort:"Ovaj račun je već dodat",
+  dupText:x=>`Ovaj račun je već dodat${x.by_photo?" (ista fotografija)":""}: ${niceDate(x.payment_date)} · ${x.vendor} · ${fmt(x.amount)} ${x.currency}${x.form_title?` · obračun „${x.form_title}“`:""}${x.sent?", već poslat":""}. ${x.by_photo?"Isti račun ne može da se doda dvaput.":"Ako datum, iznos ili prodavac nije tačan, ispravite ga. Ako je ovo zaista drugi račun, dodirnite „Ovo su različiti računi“."}`,
+  tapToEdit:"Dodirnite red da ga izmenite", done2:"Gotovo", qOf:(a,b)=>`Račun ${a} od ${b}`, qSkip:"Preskoči", qSkipped:"Preskočeno, sledi naredni račun", qNext:"Sačuvano, sledi naredni račun", qCont:"Nastavi sa računima",
+  qLeft:n=>`preostalo: ${n} ${plural(n,"račun","računa","računa")}`,
+  mmQr:(q,a)=>`Na fiskalnom QR kodu piše ${q}, a AI je sa fotografije pročitao ${a}. Uzet je iznos iz QR koda, proverite račun.`, mmPhoto:(q,a)=>`U QR kodu piše ${q}, a na fotografiji ${a}. QR kod je verovatno link prodavnice, pa je uzet iznos sa fotografije. Proverite račun.`,
+  amtCheck:a=>`Iznos na računu je proveren: ${a}`, amtCheckD:"AI nije siguran u iznos ili je iznos veliki. Pogledajte račun i potvrdite.",
+  delForm:"Obriši obračun", delFormQ:n=>`Trajno obrisati ovaj obračun? ${n?`Biće obrisani tabela, njena fascikla na Disku i računi sa fotografijama (${n}).`:"Biće obrisane tabela i njena fascikla na Disku."}`, formDeleted:"Obračun je obrisan", formPreparing:"Pripremam tabelu…",
+  myForms:"Moji obračuni", whereTitle:"Gde dodati ovaj račun?", whereSub:"Izaberite obračun ili napravite novi", newForm:"Novi obračun", newFormPh:"npr. Srbija · oktobar", createGo:"Napravi i nastavi", formLabel:"Obračun", change:"Promeni", active:"Aktivni", closed:"Zatvoreni",
+  rows:"Redovi obrasca", rowsHint:"Broj reda = broj datoteke računa: red 3 ↔ Receipt 03.jpg", closeTitle:"Zatvoriti ovaj obračun?",
+  closeText:"Na Telegram stižu obrazac i fotografije računa po redosledu redova (Receipt 01, 02…). ZIP možete zatražiti dugmetom. Posle 30 dana obrazac i računi se trajno brišu sa servera, zato sačuvajte datoteke iz Telegrama.",
+  zipBtn:"Pošalji ZIP", zipSending:"Šaljem ZIP…", zipSent:"ZIP je poslat u čet", rateShort:"Kurs na listovima", openFolder:"Fascikla na Disku", noPhotoRow:"bez fotografije", wNoPhoto:n=>`Nema fotografije računa za red ${n}.`, wTooMany:"Više od 23 računa u jednoj valuti ili više od 6 valuta. Napravite novi obračun.",
+  rename:"Preimenuj", saveName:"Sačuvaj", emptyForm:"U ovom obračunu još nema računa.", sentOn:"Poslato", tab:"List", formsNone:"Još nema obračuna. Fotografišite račun i aplikacija će ponuditi da napravite prvi.",
+  pendingTag:"Za refundaciju", pendingSub:(n,f)=>`još nije poslato · ${n} ${plural(n,"račun","računa","računa")} u ${f} ${plural(f,"obračunu","obračuna","obračuna")}`, pendingNone:"Svi obračuni su poslati. Još nema novih računa.", markSent:"Poslato", formLive:"Popunjava se", formOpen:"Pogledaj obrazac",
+  formsInfo:"Svi vaši podaci su šifrovani i samo vi imate pristup.", openFormS:"Obrazac ↗", purposeHint:"Najbolje na engleskom. Ako pišete na srpskom, tekst će biti automatski preveden.", translating:"Prevodim", translated:"Namena je prevedena na engleski",
+  qrUsed:"Iznos i datum su iz QR koda, najtačnijeg izvora.", qrOpen:"Račun preko QR koda", qrFound:"QR kod je pronađen, čitam ostalo", scanQr:"Skeniraj QR kod računa", qrPopup:"Usmerite kameru na QR kod računa",
+  aiBusy:"Gemini je preopterećen i nije uspeo da pročita račun. Fotografija je sačuvana. Dodirnite „Ponovi“ za minut ili sami popunite polja.", aiFail:"Račun nije mogao da se pročita.", retryAi:"Ponovi",
+  hello:"Zdravo,", snapShort:"Slikaj račun", galleryS:"Iz galerije", galleryD:"Jedna fotografija ili više odjednom", manualS:"Ručno", manualD:"Račun bez fotografije", tplS:"Šabloni", s1q:"Proverite račun", s2q:"Za šta je to bilo?", s4q:"Da li je sve tačno?", total:"Ukupno", moreGl:"Još kategorija", lessGl:"Prikaži manje",
+  photoTitle:"Račun", readingS:"Čitam račun", profile:"Profil", localAmount:"Iznos na računu", saveShort:"Sačuvaj",
+  aiSlow:"AI je trenutno spor. Fotografija je sačuvana. Sami popunite polja ili pokušajte ponovo.", slowRead:"Predugo traje?", goManual:"Unesi ručno", aiLate:"AI je završio i popunio samo prazna polja", notFound:"Račun nije pronađen, osvežavam spisak",
+  looseT:"Računi bez obračuna", looseD:"Ovi računi nisu ni u jednom aktivnom obračunu. Otvorite račun i izaberite obračun ili obrišite račun koji je višak.",
+  guideOpen:"Kako se koristi aplikacija", sentBg:"Obrazac i računi stižu na Telegram za 1 do 2 minuta. Možete da zatvorite aplikaciju, slanje se nastavlja samo.", gSkip:"Preskoči", gNext:"Dalje", gDone:"Počni",
+  guide:[
+    {sel:"", h:INFB+"Vaši podaci su zaštićeni", p:"Svi vaši računi i tabele su šifrovani. Ključ se čuva samo u vašem Telegramu i bez njega im niko osim vas ne može pristupiti. Računi se trajno brišu sa servera 30 dana posle slanja obračuna."},
+    {sel:"#hName", h:"Prvo vaše ime", p:"Dodirnite svoje ime (ili slovo u krugu na vrhu) i upišite ga latinicom, tačno onako kako treba da stoji u obrascu. Tu izaberite i glavnu zemlju u kojoj služite."},
+    {sel:"#dock .cta", h:"Fotografišite račun", p:"Aplikacija sama čita iznos, datum i prodavca. Prvo će pitati u koji obračun da doda račun."},
+    {sel:"#hGallery", h:"Ili izaberite iz galerije", p:"Fotografiju, snimak ekrana (Yandex Go, bankovna aplikacija) ili PDF. Možete izabrati i više računa odjednom, pa ih popuniti jedan po jedan."},
+    {sel:"#hManual", h:"Račun je nečitak?", p:"Unesite ga ručno. Samo ne zaboravite da priložite fotografiju računa, jer ga računovodstvo bez nje neće prihvatiti."},
+    {sel:"", h:"Kako popuniti račun", p:"<b>1. Račun:</b> proverite iznos, valutu, prodavca i datum.<br><b>2. Namena:</b> za šta je to bilo, odnosno vrsta troška, GL kod, služba i svrha.<br><b>3. Kurs:</b> popunjava se automatski.<br><b>4. Provera:</b> ako je sve tačno, dodirnite Sačuvaj."},
+    {sel:"#hForms", h:"Vaši obračuni", p:"Računi se skupljaju u obračun (claim form), pravu tabelu po zvaničnom šablonu. Nacrt u svakom trenutku možete poslati sebi na Telegram. Računi su šifrovani i vidite ih samo vi."},
+    {sel:".hero", h:"Slanje", p:"Kada su svi računi tu, otvorite obračun i dodirnite Pošalji. Obrazac i računi po redosledu redova stižu na Telegram kao zasebne datoteke. Treba vam jedna arhiva? Dodirnite „Pošalji ZIP“ ispod poruke. Računovodstvu prosledite datoteke ili ZIP."}
+  ],
+  previewSending:"Pripremam nacrt…", previewSent:"Nacrt obrasca je poslat na Telegram",
+  privacy:"Svi vaši računi i tabele su šifrovani. Ključ se čuva samo u vašem Telegramu i bez njega im niko osim vas ne može pristupiti. Računi se trajno brišu sa servera 30 dana posle slanja obračuna.",
+  keyMisT:"Ključ se ne podudara", keyMisD:"Vaši podaci su zaključani ključem iz vašeg Telegrama, ali on sada nedostaje ili je drugačiji (na primer, drugi nalog). Bez starog ključa niko ne može da otvori stare račune. Ako je ovo pravi nalog, dodirnite Pokušaj ponovo. U suprotnom možete početi iznova.",
+  keyReset:"Počni iznova", keyResetQ:"Vaši stari računi i obračuni biće trajno obrisani. Bez starog ključa ionako ne mogu da se otvore. Nastaviti?", keyStore:"Nije uspelo preuzimanje ključa za šifrovanje iz Telegrama. Proverite vezu i pokušajte ponovo.",
+  privacyShort:"Računi i tabele su šifrovani, samo vi možete da ih otvorite", sheetLive:"ažurira se uživo", sheetPrivate:"vidite samo vi", sheetXlsx:".xlsx na Telegram",
+  inT:"Instaliraj aplikaciju", inD:"Ikona na ekranu. Otvara se kao obična aplikacija, bez pregledača.", inHide:"Sakrij", inIosT:"Dodaj na početni ekran",
+  /* iPhone has no Serbian menus, so the button names stay in English with a gloss */
+  inIos:["Dodirnite Share (Podeli) ⎋ u pregledaču. Ako ga ne vidite, prvo dodirnite ⋯ dole desno","Pomerite nadole i izaberite „Add to Home Screen“ (Dodaj na početni ekran). Ako ga nema, dodirnite „View More“","Dodirnite Add (Dodaj). Ikona će se pojaviti na ekranu"],
+  inMac:["Kliknite na dugme Share (Podeli) ⎋ gore desno u prozoru Safarija","Izaberite „Add to Dock…“ (Dodaj u Dock)","Kliknite na Add (Dodaj). Ikona Claim Form će se pojaviti u Docku na dnu ekrana i otvarati u svom prozoru, kao običan program"], inMacT:"Dodaj u Dock",
+  inOther:["Otvorite meni pregledača (⋮ ili ⋯)","Izaberite „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“"], inDone:"Aplikacija je instalirana", inOk:"Razumem",
+  inHow:"Kako dodati na početni ekran", inTg:b=>"Otvorili ste link u Telegramu ili drugoj aplikaciji? Prvo ga otvorite u pregledaču "+b+".", inNow:"Instaliraj", inLater:"Kasnije. Uputstvo je u profilu",
+  inAnd:["Dodirnite ⋮ gore desno u pregledaču","Izaberite „Dodaj na početni ekran“ ili „Instaliraj aplikaciju“","Potvrdite. Ikona će se pojaviti na ekranu"],
+  auTag:"Od računa do obračuna za minut", auLogin:"Prijavi se", auEmail:"E-pošta", auPass:"Lozinka", auPass2:"Ponovite lozinku", auName:"Ime i prezime (kao u banci, latinicom)", auRemember:"Zapamti ovaj uređaj", auNoAcc:"Nemate nalog?", auCreate:"Napravi nalog", auForgot:"Zaboravili ste lozinku?", auHave:"Već imate nalog?", auGetCode:"Pošalji mi kod",
+  auCodeSent:e=>"Poslali smo šestocifreni kod na "+e+". Proverite i neželjenu poštu.", auCode:"Kod iz e-poruke", auNewPass:"Nova lozinka", auSave:"Sačuvaj lozinku", auResend:"Pošalji kod ponovo", auResetT:"Nova lozinka",
+  auResetW:"Vaši računi i obračuni su zaključani starom lozinkom. Posle promene više neće moći da se otvore i aplikacija će ponuditi da počnete iznova. Poslate obračune već imate u svojim datotekama.",
+  auPassRule:"Najmanje 8 znakova", auPassMis:"Lozinke se ne podudaraju", auCheck:"Proveravam…", auPrivacy:"Lozinka nikada ne napušta ovaj pregledač. Računi su šifrovani ključem koji samo ona može da otključa.",
+  auErr:{BAD_LOGIN:"Pogrešna e-pošta ili lozinka", EMAIL_TAKEN:"Ova e-pošta je već registrovana. Prijavite se ili obnovite lozinku", BAD_CODE:"Pogrešan kod", CODE_EXPIRED:"Kod je istekao. Zatražite novi", TOO_MANY:"Previše pokušaja. Sačekajte 15 minuta.", BAD_EMAIL:"Proverite adresu e-pošte", RESET_IN_TELEGRAM:"Ovaj nalog je povezan sa Telegramom. Novu lozinku postavite u aplikaciji na Telegramu: Profil → Veb-verzija."},
+  pendingWeb:"Nalog je napravljen. Kada administrator odobri pristup, dobićete e-poruku.", acTitle:"Nalog", acChange:"Promeni lozinku", acOut:"Odjavi se", acChanged:"Lozinka je promenjena",
+  dlTitle:"Datoteke obračuna", dlZip:"Preuzmi sve (ZIP)", dlXlsx:"Excel obrazac", dlRecs:"Računi", dlMail:"Pošalji e-poštom", dlShare:"Podeli", dlMaking:"Pripremam datoteke…", dlHint:"Datoteke se prave iznova pri svakom preuzimanju i nigde se ne čuvaju.", dlMailHint:"E-poruka je otvorena. Priložite preuzete datoteke (nalaze se u Preuzimanjima).",
+  sentWeb:"Obračun je spreman. Preuzmite datoteke ili ih pošaljite e-poštom.", dlKeep:"Računi se posle 30 dana brišu sa servera, zato sačuvajte datoteke.", draftXlsx:"Preuzmi nacrt .xlsx", upS:"Dodaj račune", dropHere:"Pustite datoteke da pročitam račune",
+  wbTitle:"Veb-verzija", wbOff:"Koristite obračune i na računaru: postavite e-poštu i lozinku.", wbOn:e=>"Uključena: "+e, wbSet:"Postavi e-poštu i lozinku", wbChange:"Promeni e-poštu ili lozinku", wbDone:"Gotovo. Prijavite se na sajtu ovom e-poštom i lozinkom", wbSite:"Sajt:",
+  inDrop:"Prevucite račune ovde", inDropD:"ili kliknite da izaberete datoteke, može i više odjednom. Aplikacija sama čita iznos, datum i prodavca.", inHint:"Kliknite na račun u spisku i ovde ćete videti fotografiju i sva polja.", inKeys:"Dvoklik ili Enter: izmeni · ↑ ↓: sledeći račun · Esc: zatvori", inNoPhoto:"Ovaj račun nema fotografiju", inEdit:"Izmeni", inPhoto:"Fotografija računa", inRow:n=>`Račun ${n}`
+};
 /* locale for numbers and dates */
-const LOC = () => ({ru:"ru-RU",uk:"uk-UA",sk:"sk-SK"})[S.lang] || "en-GB";
+const LOC = () => ({ru:"ru-RU",uk:"uk-UA",sk:"sk-SK",sr:"sr-Latn-RS"})[S.lang] || "en-GB";
 
 const IC = {
   archive: I('<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/>'),
@@ -1035,7 +1140,7 @@ const decNum=v=>{ let x=String(v==null?"":v).replace(/[\s\u00a0]/g,"").replace(/
 function niceDate(d){ try{ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString(LOC(),{day:'numeric',month:'long'}); }catch(e){ return d; } }
 /* ===================== RENDER ===================== */
 function render(){
-  document.documentElement.lang=S.lang;
+  document.documentElement.lang=S.lang==="sr"?"sr-Latn":S.lang;
   { const a=document.activeElement; if(!a || !a.isConnected || !TEXTY(a)) document.documentElement.classList.remove("typing"); }
   $("#langCode").textContent=(LANGS.find(x=>x.id===S.lang)||LANGS[0]).code;
   $("#demoBanner").hidden=!DEMO; $("#demoBanner").textContent=T().demo;
@@ -1675,15 +1780,15 @@ function step2(m){
   m.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{haptic();set("class",b.dataset.cls)});
   m.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{haptic();set("expense_type",b.dataset.et)});
   m.querySelectorAll("[data-tpl]").forEach(b=>b.onclick=()=>keepScroll(()=>{ const x=S.templates.find(y=>y.id===b.dataset.tpl); if(x.program) d._progBy="user"; ["gl","program","class","expense_type","department"].forEach(k=>{if(x[k])d[k]=x[k]}); if(x.purpose&&!d.purpose)d.purpose=x.purpose; if(x.vendor&&!d.vendor)d.vendor=x.vendor; haptic("success"); applyRules(d); }));
-  $("#fPurpose").addEventListener("input",e=>{ d.purpose=e.target.value; d._typedSk=S.lang==="sk"; $("#polish").disabled=!d.purpose; });
-  $("#polish").onclick=async()=>{ const b=$("#polish"); b.disabled=true; b.innerHTML=`<span class="spin"></span>`; try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); d.purpose=j.text; d._typedSk=false; }catch(e){toast(e.message)} keepScroll(()=>{}); };
+  $("#fPurpose").addEventListener("input",e=>{ d.purpose=e.target.value; d._typedLatin=S.lang==="sk"||S.lang==="sr"; $("#polish").disabled=!d.purpose; });
+  $("#polish").onclick=async()=>{ const b=$("#polish"); b.disabled=true; b.innerHTML=`<span class="spin"></span>`; try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); d.purpose=j.text; d._typedLatin=false; }catch(e){toast(e.message)} keepScroll(()=>{}); };
   $("#fDept").onchange=e=>set("department",e.target.value);
   setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:t.next,onClick:async()=>{ const miss=missing2(d);
     if(miss.length){ S.showMiss=true; haptic("error"); render(); const q=$(`[data-q="${miss[0][0]}"]`); if(q) try{ q.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} return; }
     S.showMiss=false;
-    /* Slovak has no Cyrillic to detect: whatever was typed by hand in Slovak mode goes through the translator once */
-    if(hasCyr(d.purpose) || (S.lang==="sk" && d._typedSk)){ setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:`<span class="spin"></span> ${t.translating}`,disabled:true,onClick:()=>{}}});
-      try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); if(j.text && !hasCyr(j.text)){ d._typedSk=false; d.note = d.note || d.purpose; d.purpose=j.text; toast(t.translated); } }catch(e){}
+    /* Slovak and Serbian (Latin) have no Cyrillic to detect: whatever was typed by hand in those modes goes through the translator once */
+    if(hasCyr(d.purpose) || d._typedLatin){ setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:`<span class="spin"></span> ${t.translating}`,disabled:true,onClick:()=>{}}});
+      try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); if(j.text && !hasCyr(j.text)){ d._typedLatin=false; d.note = d.note || d.purpose; d.purpose=j.text; toast(t.translated); } }catch(e){}
     }
     if(S.returnTo4 && d.rate>0){ S.returnTo4=false; S.step=4; render(); window.scrollTo(0,0); return; }
     S.step=3; render(); window.scrollTo(0,0); fetchRate(); }}});
@@ -2247,11 +2352,12 @@ Object.assign(TX.uk,{ auTag:"Чеки → claim-форма за хвилину",
 
 const WEB_URL="ernoxq.github.io/claimformapp";
 const DESKTOP = WEB && !matchMedia("(pointer:coarse)").matches;
-if(DESKTOP) ["ru","en","uk","sk"].forEach(l=>TX[l].snapShort=TX[l].upS);
+if(DESKTOP) ["ru","en","uk","sk","sr"].forEach(l=>TX[l].snapShort=TX[l].upS);
 if(DESKTOP){ TX.ru.emptyList="Пока нет чеков. Загрузите первый или перетащите файлы в окно — приложение само прочитает сумму, дату и продавца.";
   TX.en.emptyList="No receipts yet. Upload the first one or drag files into the window — the app reads the amount, date and vendor itself.";
   TX.uk.emptyList="Поки немає чеків. Завантажте перший або перетягніть файли у вікно — застосунок сам прочитає суму, дату й продавця.";
-  TX.sk.emptyList="Zatiaľ tu nie sú žiadne doklady. Nahrajte prvý alebo presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu."; }   // on a computer the main button opens the file picker
+  TX.sk.emptyList="Zatiaľ tu nie sú žiadne doklady. Nahrajte prvý alebo presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu.";
+  TX.sr.emptyList="Još nema računa. Dodajte prvi ili prevucite datoteke u prozor. Aplikacija sama čita iznos, datum i prodavca."; }   // on a computer the main button opens the file picker
 
 
 /* ---------- Mac / desktop: phone column + receipt panel on the right (variant C) ----------
@@ -2554,11 +2660,16 @@ if(WEB){
     sk:{priv:"Vaše doklady a vyúčtovania sú zašifrované. Kľúč k nim odomkne iba vaše heslo, správca ani majiteľ servera ich nevidia. 30 dní po odoslaní vyúčtovania sa doklady zo servera natrvalo odstránia.",
       forms:"Doklady sa zbierajú do vyúčtovania (claim form), skutočnej tabuľky podľa oficiálnej šablóny. Kedykoľvek si ju môžete pozrieť alebo stiahnuť ako koncept.",
       send:"Keď máte všetky doklady, otvorte vyúčtovanie a ťuknite na Odoslať. Potom si stiahnite všetko v jednom ZIP súbore, samostatne formulár Excel a doklady, alebo ich hneď pošlite e-mailom.",
-      snap:["Nahrajte doklad","Vyberte fotku, snímku obrazovky alebo PDF dokladu, prípadne presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu."]}};
+      snap:["Nahrajte doklad","Vyberte fotku, snímku obrazovky alebo PDF dokladu, prípadne presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu."]},
+    sr:{priv:"Vaši računi i obračuni su šifrovani. Ključ otključava samo vaša lozinka, pa ih ni administrator ni vlasnik servera ne vide. Računi se trajno brišu sa servera 30 dana posle slanja obračuna.",
+      forms:"Računi se skupljaju u obračun (claim form), pravu tabelu po zvaničnom šablonu. U svakom trenutku možete da je pogledate ili preuzmete kao nacrt.",
+      send:"Kada su svi računi tu, otvorite obračun i dodirnite Pošalji. Zatim preuzmite sve u jednoj ZIP datoteci, posebno Excel obrazac i račune, ili ih odmah pošaljite e-poštom.",
+      snap:["Dodajte račun","Izaberite fotografiju, snimak ekrana ili PDF računa, ili jednostavno prevucite datoteke u prozor. Aplikacija sama čita iznos, datum i prodavca."]}};
   const KM={ru:"Ваши чеки зашифрованы другим ключом — например, пароль сбросили на другом устройстве. Старые чеки открыть нельзя: их не может открыть никто. Войдите с новым паролем или начните заново.",
     en:"Your receipts are locked with a different key — for example, the password was reset on another device. The old receipts can't be opened by anyone. Sign in with the new password or start fresh.",
     uk:"Ваші чеки зашифровані іншим ключем — наприклад, пароль скинули на іншому пристрої. Старі чеки не може відкрити ніхто. Увійдіть з новим паролем або почніть заново.",
-    sk:"Vaše doklady sú zašifrované iným kľúčom, napríklad preto, že heslo bolo obnovené na inom zariadení. Staré doklady už nikto neotvorí. Prihláste sa novým heslom alebo začnite odznova."};
+    sk:"Vaše doklady sú zašifrované iným kľúčom, napríklad preto, že heslo bolo obnovené na inom zariadení. Staré doklady už nikto neotvorí. Prihláste sa novým heslom alebo začnite odznova.",
+    sr:"Vaši računi su zaključani drugim ključem, na primer zato što je lozinka promenjena na drugom uređaju. Stare račune više niko ne može da otvori. Prijavite se novom lozinkom ili počnite iznova."};
   Object.keys(KM).forEach(l=>{ if(TX[l]) TX[l].keyMisD=KM[l]; });
   Object.keys(W).forEach(l=>{ const X=TX[l], w=W[l]; if(!X) return; X.privacy=w.priv; X.formsInfo=w.priv.split(". ")[0]+".";
     X.guide=(X.guide||[]).map((g,i)=> i===0&&g.sel==="" ? Object.assign({},g,{p:w.priv}) : g.sel==="#hForms" ? Object.assign({},g,{p:w.forms}) : g.sel===".hero" ? Object.assign({},g,{p:w.send})
@@ -2711,7 +2822,7 @@ async function boot(){
   }
 }
 /* All app languages in one place: adding a language = one line here + its texts in TX */
-const LANGS=[{id:"ru",code:"RU",name:"Русский",en:"Russian"},{id:"uk",code:"UA",name:"Українська",en:"Ukrainian"},{id:"en",code:"EN",name:"English",en:"English"},{id:"sk",code:"SK",name:"Slovenčina",en:"Slovak"}];
+const LANGS=[{id:"ru",code:"RU",name:"Русский",en:"Russian"},{id:"uk",code:"UA",name:"Українська",en:"Ukrainian"},{id:"en",code:"EN",name:"English",en:"English"},{id:"sk",code:"SK",name:"Slovenčina",en:"Slovak"},{id:"sr",code:"SR",name:"Srpski",en:"Serbian"}];
 function openLangPicker(){
   closeChooser();
   const el=document.createElement("div"); el.className="chooser"; el.id="chooser";
@@ -2776,7 +2887,7 @@ if(tg){
   tgColors();
   tg.BackButton.onClick(()=>{ if($("#chooser")){ closeChooser(); return; } if(BACK) BACK(); });
 }
-S.lang = load("lang", (()=>{ const lc=(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code)||(WEB && /^sk\b/i.test(navigator.language||"")?"sk":""); return lc==="en"?"en":lc==="uk"?"uk":lc==="sk"?"sk":"ru"; })());
+S.lang = load("lang", (()=>{ const lc=(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code)||(WEB && (/^(sk|sr)\b/i.exec(navigator.language||"")||[""])[0].toLowerCase()); return lc==="en"?"en":lc==="uk"?"uk":lc==="sk"?"sk":/^sr\b/.test(lc)?"sr":"ru"; })());
 if(!TX[S.lang]) S.lang="ru";
 S.screen = "pending"; render(); $("#main").innerHTML=`<div class="empty"><span class="spin"></span></div>`; setDock(null);
 boot();
