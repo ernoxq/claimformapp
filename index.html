@@ -829,8 +829,113 @@ const INFB='<span class="infb" aria-hidden="true"><svg viewBox="0 0 24 24" fill=
 Object.assign(TX.ru,{"openFormS": "Форма ↗", "formOpen": "Посмотреть форму", "sheetLive": "обновляется вживую", "sheetPrivate": "видно только вам", "sheetXlsx": ".xlsx в Telegram"});
 Object.assign(TX.en,{"openFormS": "Form ↗", "formOpen": "View the form", "sheetLive": "updates live", "sheetPrivate": "only you can see it", "sheetXlsx": ".xlsx to Telegram"});
 Object.assign(TX.uk,{"openFormS": "Форма ↗", "formOpen": "Переглянути форму", "sheetLive": "оновлюється наживо", "sheetPrivate": "бачите лише ви", "sheetXlsx": ".xlsx у Telegram"});
+/* ===================== SLOVENČINA (SK) ===================== */
+const skN=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;   // 1 doklad · 2–4 doklady · 5+ dokladov
+TX.sk = {
+  sub:"Field Expense Report FY 2026-27", demo:"Ukážkový režim: čítanie dokladov je len simulované a nič sa neukladá. Pripojte server podľa návodu.",
+  receipts:n=>`${n} ${skN(n,"doklad","doklady","dokladov")}`, snap:"Odfotiť doklad", emptyList:"Zatiaľ tu nie sú žiadne doklady. Odfoťte prvý a aplikácia sama prečíta sumu, dátum a predajcu.",
+  example:"príklad",
+  s1:"Doklad", s2:"Účel", s3:"Kurz", s4:"Kontrola", date:"Dátum platby", vendor:"Komu ste platili (predajca)", amount:"Suma", currency:"Mena", items:"Čo ste kúpili", itemsPh:"Napríklad: voda a keksíky na školenie",
+  checkAi:"Skontrolujte polia. Pri žltých si AI nie je istá.", lowConf:"skontrolujte", ok:"ok",
+  next:"Ďalej", cancel:"Zrušiť",
+  qTpl:"Rýchlo: šablóna", qCountry:"Pre ktorú krajinu?", qGl:"Na čo ste peniaze použili?", qClass:"Ktorá služba?", qType:"Druh výdavku", qPurpose:"Stručne: na čo to bolo?",
+  otherCountry:"Iná krajina…", searchCountry:"Hľadať krajinu alebo región", searchCur:"Hľadať menu",
+  purposePh:"Napríklad: taxi na školenie vedúcich v Žiline",
+  toEnglish:"Preložiť do angličtiny", purposeEn:"Business Purpose (v angličtine, zapíše sa do formulára)",
+  advanced:"Department (zvyčajne EUR - Europe)",
+  rateTitle:"Kurz OANDA ku dňu platby", rateFetching:"Zisťujem kurz OANDA…", rateManual:"Kurz (koľko jednotiek meny za 1 USD)",
+  rateCheck:"Overiť na OANDA", inUsd:"V dolároch", rateErr:"Kurz sa nepodarilo zistiť automaticky. Otvorte OANDA a zadajte ho ručne.",
+  formRow:"Takto bude riadok vyzerať vo formulári", saveTpl:"Uložiť tieto odpovede ako šablónu", tplName:"Názov šablóny",
+  saved:"Doklad je uložený vo vyúčtovaní", deleted:"Odstránené", del:"Odstrániť", confirmDel:"Naozaj odstrániť tento doklad?", yesDel:"Áno, odstrániť",
+  w_future:"Dátum je v budúcnosti. Skontrolujte ho.", w_60:d=>`Doklad má ${d} ${skN(d,"deň","dni","dní")}. Účtovníctvo prijíma výdavky do 60 dní.`,
+  w_cyr:"Text vo formulári musí byť v angličtine.", w_names:"Pri honorároch a štipendiách uveďte v Business Purpose mená ľudí.",
+  w_trn:"Pri preklade lekcií (TRN) je Department vždy FMS a GL je 7275.", w_amb:"7305 je na cesty ambasádora. Ak išlo o konkrétne školenie alebo tlač, vyberte radšej ich kód.",
+  w_7275:"7275 sa používa iba s programom TRN (prekladateľský fond).", w_notrecipe:"Na fotografii zrejme nie je doklad. Polia dôkladne skontrolujte.",
+  fix:"Opraviť", req:"Vyplňte:",
+  reportDate:"Dátum vyúčtovania", rmDate:"Kurz OANDA ku dňu vyúčtovania", rmDateD:"Jeden oficiálny kurz, pre účtovníctvo sa overuje najľahšie.",
+  rmAvg:"Priemer kurzov z dní nákupu", rmAvgD:"Celková suma v USD sa presne rovná súčtu dokladov podľa ich vlastných kurzov.",
+  making:"Pripravujem formulár…",
+  tplTitle:"Šablóny", tplEmpty:"Zatiaľ nemáte žiadne šablóny. Uložiť si ich môžete v poslednom kroku pri pridávaní dokladu.", tplShared:"spoločné", tplMine:"moje",
+  profTitle:"Profil", pName:"Person to Reimburse (ako v bankovom formulári, latinkou)", pPrep:"Prepared by", pDept:"Predvolený Department", pProg:"Hlavná krajina, v ktorej pôsobíte",
+  pSave:"Uložiť profil", users:"Používatelia", approve:"Povoliť prístup", block:"Zablokovať",
+  pending:"Žiadosť je odoslaná. Keď vám správca povolí prístup, dostanete správu v Telegrame.",
+  noPhoto:"bez fotky", photo:"fotka", err:"Chyba", tryAgain:"Skúsiť znova",
+  gl:{"8110":["Školenie","Jedlo, ubytovanie, doprava, materiály a tlmočníci na školenie"],"8115":["Pastoračná starostlivosť","Rozvoj vedúcich, darčeky, Biblie, stretnutia vedúcich"],
+      "8120":["Prevádzka","Kancelária, nájom, IT, Wi-Fi, kuriéri, poštovné, kancelárske potreby"],"8130":["Tlač lekcií","Tlač a distribúcia lekcií, nákup Biblií"],
+      "8135":["Rast","Konferencie mimo CBS, prezentácie, propagácia, sociálne siete"],"8125":["Odmeny za prácu","Honoráre a štipendiá"],
+      "8140":["Regionálny tím (RST)","Výdavky RD/RST, projekty pre celý región"],"7305":["Ambasádor","Cesty a výdavky ambasádora"],
+      "7235":["Poplatky za kartu","Ostatné poplatky za kartu alebo banke"],"7240":["Poplatky za prepočet meny","Poplatky za platbu v inej mene"],
+      "7275":["Preklad materiálov","Iba odmeny prekladateľom z prekladateľského fondu (TRN)"]},
+  cls:{"ADT":"Dospelí","NXG":"Deti a mládež","SPK":"Spoken CBS","CCT":"CBS Connect","CBSI":"Všeobecné / viac programov","IPB":"Väzenská služba"},
+  et:{"Airfare":"Letenky","Ground Transportation":"Taxi, vlak, autobus, palivo","Visas and other related expenses":"Víza, dokumenty","Lodging":"Ubytovanie","Meals":"Jedlo","Printing":"Tlač","Contract Labor":"Odmeny ľuďom","Conference Fees":"Konferenčné poplatky"},
+  region:"Celý región",
+  langTitle:"Jazyk aplikácie", fileS:"Zo súborov", fileD:"PDF alebo fotka z priečinka, stiahnutých súborov či e-mailu",
+  camLost:"Telefón zavrel aplikáciu, kým bol otvorený fotoaparát (na Androide sa to stáva pri nedostatku pamäte). Odfoťte doklad bežným fotoaparátom a pridajte ho cez „Z galérie“.",
+  nfWaiting:"Čaká na prvý doklad. Ťuknutím ho pridáte", nfFirstSub:"Pridajte prvý doklad. Vyúčtovanie sa uloží spolu s ním.", nfDiscard:"Zahodiť toto nové vyúčtovanie",
+  notDup:"Sú to rôzne doklady", notDupDone:"Dobre, je to samostatný doklad", backBtn:"Späť", sendShort:"Odoslať", sending:"Odosielam…", sendingD:"Zoraďujem formulár a doklady", sentTitle:"Vyúčtovanie je odoslané",
+  sentSoon:"Formulár a všetky doklady vám čoskoro prídu do Telegramu.", goStep:i=>`Prejsť na krok ${i}`, exitQ:"Odísť bez uloženia? Tento doklad sa nezaznamená.",
+  reopen:"Znova aktivovať", reopenQ:"Vyúčtovanie bude znova aktívne: môžete opraviť doklady, pridať fotky a potom ho opäť uzavrieť a odoslať. (Možné do 30 dní od odoslania.)", reopenYes:"Aktivovať", reopened:"Vyúčtovanie je znova aktívne",
+  addPhoto:"Pridať fotku dokladu", addPhotoD:"Fotka, snímka obrazovky alebo PDF. Vyplnené polia sa nezmenia", replacePhoto:"Vymeniť fotku", photoAdded:"Fotka je pridaná. Ťuknite na Uložiť", zoomPhoto:"Zväčšiť",
+  welcome:"Vitajte! Váš profil je pripravený. Meno si môžete upraviť v Profile.", botCant:"Bot vám nemôže poslať súbory. Povoľte mu písať vám (alebo ho otvorte a ťuknite na Start) a skúste to znova.",
+  homeAdd:"Pridať na plochu", homeAdded:"Aplikácia je na ploche ✓",
+  wTwins:x=>`Ten istý doklad je tu zrejme dvakrát: riadky ${x.replace(/ и /g," a ")}. Jeden z nich otvorte a odstráňte.`,
+  netFail:"Spojenie sa prerušilo, kým AI čítala doklad. Ťuknite na „Zopakovať“ alebo vyplňte polia sami.", setDate:x=>`Nastaviť ${x}`,
+  dateFixed:(a,b)=>`AI prečítala dátum ako ${a}, ale doklad je nedávny, preto je nastavený ${b}. Porovnajte ho s dokladom.`, dateOld:a=>`Dátum ${a} je príliš starý alebo v budúcnosti. Rok sa asi prečítal nesprávne. Skontrolujte doklad.`,
+  missed:a=>`Vynechali ste: ${a.join(" · ")}. Vyberte a pokračujte.`, dupShort:"Tento doklad je už pridaný",
+  dupText:x=>`Tento doklad je už pridaný${x.by_photo?" (rovnaká fotka)":""}: ${niceDate(x.payment_date)} · ${x.vendor} · ${fmt(x.amount)} ${x.currency}${x.form_title?` · vyúčtovanie „${x.form_title}“`:""}${x.sent?", už odoslané":""}. ${x.by_photo?"Jeden doklad nemožno pridať dvakrát.":"Ak je dátum, suma alebo predajca nesprávny, opravte ho. Ak ide naozaj o iný doklad, ťuknite na „Sú to rôzne doklady“."}`,
+  tapToEdit:"Ťuknutím na riadok ho upravíte", done2:"Hotovo", qOf:(a,b)=>`Doklad ${a} z ${b}`, qSkip:"Preskočiť", qSkipped:"Preskočené, nasleduje ďalší doklad", qNext:"Uložené, nasleduje ďalší doklad", qCont:"Pokračovať v dokladoch",
+  qLeft:n=>`${skN(n,"zostáva","zostávajú","zostáva")} ${n} ${skN(n,"doklad","doklady","dokladov")}`,
+  mmQr:(q,a)=>`Daňový QR kód uvádza ${q}, AI na fotke prečítala ${a}. Použila sa suma z QR kódu, skontrolujte doklad.`, mmPhoto:(q,a)=>`QR kód uvádza ${q}, na fotke je ${a}. QR kód je zrejme len odkaz na obchod, preto sa použila suma z fotky. Skontrolujte doklad.`,
+  amtCheck:a=>`Sumu na doklade som si overil(a): ${a}`, amtCheckD:"AI si nie je istá sumou alebo je suma vysoká. Pozrite sa na doklad a označte políčko.",
+  delForm:"Odstrániť vyúčtovanie", delFormQ:n=>`Natrvalo odstrániť toto vyúčtovanie? ${n?`Odstráni sa tabuľka, jej priečinok na Disku a ${n} ${skN(n,"doklad","doklady","dokladov")} aj s fotkami.`:"Odstráni sa tabuľka aj jej priečinok na Disku."}`, formDeleted:"Vyúčtovanie je odstránené", formPreparing:"Pripravujem tabuľku…",
+  myForms:"Moje vyúčtovania", whereTitle:"Kam pridať tento doklad?", whereSub:"Vyberte vyúčtovanie alebo vytvorte nové", newForm:"Nové vyúčtovanie", newFormPh:"napr. Slovensko · október", createGo:"Vytvoriť a pokračovať", formLabel:"Vyúčtovanie", change:"Zmeniť", active:"Aktívne", closed:"Uzavreté",
+  rows:"Riadky formulára", rowsHint:"Číslo riadka = číslo súboru s dokladom: riadok 3 ↔ Receipt 03.jpg", closeTitle:"Uzavrieť toto vyúčtovanie?",
+  closeText:"Do Telegramu vám príde formulár a fotky dokladov v poradí riadkov (Receipt 01, 02…). ZIP si môžete vyžiadať tlačidlom. Po 30 dňoch sa formulár aj doklady zo servera natrvalo odstránia, preto si súbory z Telegramu uložte.",
+  zipBtn:"Poslať ZIP", zipSending:"Posielam ZIP…", zipSent:"ZIP je odoslaný do četu", rateShort:"Kurz na hárkoch", openFolder:"Priečinok na Disku", noPhotoRow:"bez fotky", wNoPhoto:n=>`Riadok ${n} nemá fotku dokladu.`, wTooMany:"Viac ako 23 dokladov v jednej mene alebo viac ako 6 mien. Vytvorte nové vyúčtovanie.",
+  rename:"Premenovať", saveName:"Uložiť", emptyForm:"V tomto vyúčtovaní zatiaľ nie sú doklady.", sentOn:"Odoslané", tab:"Hárok", formsNone:"Zatiaľ nemáte žiadne vyúčtovania. Odfoťte doklad a aplikácia vám ponúkne vytvoriť prvé.",
+  pendingTag:"Na preplatenie", pendingSub:(n,f)=>`ešte neodoslané · ${n} ${skN(n,"doklad","doklady","dokladov")} v ${f} ${f===1?"vyúčtovaní":"vyúčtovaniach"}`, pendingNone:"Všetky vyúčtovania sú odoslané. Nové doklady zatiaľ nie sú.", markSent:"Odoslané", formLive:"Vypĺňa sa", formOpen:"Zobraziť formulár",
+  formsInfo:"Všetky vaše údaje sú zašifrované a prístup k nim máte iba vy.", openFormS:"Formulár ↗", purposeHint:"Najlepšie po anglicky. Ak napíšete po slovensky, text sa automaticky preloží.", translating:"Prekladám", translated:"Účel je preložený do angličtiny",
+  qrUsed:"Suma a dátum sú z QR kódu, ktorý je najpresnejším zdrojom.", qrOpen:"Doklad cez QR", qrFound:"QR kód nájdený, čítam zvyšok", scanQr:"Naskenovať QR kód dokladu", qrPopup:"Namierte fotoaparát na QR kód dokladu",
+  aiBusy:"Gemini je preťažený a doklad sa nepodarilo prečítať. Fotka je uložená. O minútu ťuknite na „Zopakovať“ alebo vyplňte polia sami.", aiFail:"Doklad sa nepodarilo prečítať.", retryAi:"Zopakovať",
+  hello:"Dobrý deň,", snapShort:"Odfotiť doklad", galleryS:"Z galérie", galleryD:"Jedna fotka alebo viac naraz", manualS:"Ručne", manualD:"Doklad bez fotky", tplS:"Šablóny", s1q:"Skontrolujte doklad", s2q:"Na čo to bolo?", s4q:"Je všetko správne?", total:"Spolu", moreGl:"Ďalšie kategórie", lessGl:"Zobraziť menej",
+  photoTitle:"Doklad", readingS:"Čítam doklad", profile:"Profil", localAmount:"Suma na doklade", saveShort:"Uložiť",
+  aiSlow:"AI je teraz pomalá. Fotka je uložená. Vyplňte polia sami alebo to skúste znova.", slowRead:"Trvá to dlho?", goManual:"Zadať ručne", aiLate:"AI dokončila čítanie a doplnila len prázdne polia", notFound:"Doklad sa nenašiel, obnovujem zoznam",
+  looseT:"Doklady bez vyúčtovania", looseD:"Tieto doklady nie sú v žiadnom aktívnom vyúčtovaní. Otvorte doklad a vyberte vyúčtovanie, alebo odstráňte doklad, ktorý je navyše.",
+  guideOpen:"Ako používať aplikáciu", sentBg:"Formulár a doklady prídu do Telegramu do 1 až 2 minút. Aplikáciu môžete zavrieť, odosielanie bude pokračovať.", gSkip:"Preskočiť", gNext:"Ďalej", gDone:"Začať",
+  guide:[
+    {sel:"", h:INFB+"Vaše údaje sú chránené", p:"Všetky vaše doklady a tabuľky sú zašifrované. Kľúč je uložený iba vo vašom Telegrame a bez neho k nim nemá prístup nikto okrem vás. 30 dní po odoslaní vyúčtovania sa doklady zo servera natrvalo odstránia."},
+    {sel:"#hName", h:"Najprv vaše meno", p:"Ťuknite na svoje meno (alebo na písmeno v krúžku hore) a napíšte ho presne tak, ako má byť vo formulári. Vyberte tam aj hlavnú krajinu, v ktorej pôsobíte."},
+    {sel:"#dock .cta", h:"Odfoťte doklad", p:"Aplikácia sama prečíta sumu, dátum a predajcu. Najprv sa opýta, do ktorého vyúčtovania má doklad pridať."},
+    {sel:"#hGallery", h:"Alebo vyberte z galérie", p:"Fotku, snímku obrazovky (Bolt, banková aplikácia) alebo PDF. Môžete vybrať aj viac dokladov naraz a vyplniť ich jeden po druhom."},
+    {sel:"#hManual", h:"Doklad sa nedá prečítať?", p:"Zadajte ho ručne. Len nezabudnite priložiť fotku dokladu, bez nej ho účtovníctvo neprijme."},
+    {sel:"", h:"Ako vyplniť doklad", p:"<b>1. Doklad:</b> skontrolujte sumu, menu, predajcu a dátum.<br><b>2. Účel:</b> na čo to bolo, teda druh výdavku, kód GL, služba a účel.<br><b>3. Kurz:</b> doplní sa automaticky.<br><b>4. Kontrola:</b> ak je všetko správne, ťuknite na Uložiť."},
+    {sel:"#hForms", h:"Vaše vyúčtovania", p:"Doklady sa zbierajú do vyúčtovania (claim form), skutočnej tabuľky podľa oficiálnej šablóny. Koncept si môžete kedykoľvek poslať do Telegramu. Doklady sú zašifrované a vidíte ich iba vy."},
+    {sel:".hero", h:"Odoslanie", p:"Keď máte všetky doklady, otvorte vyúčtovanie a ťuknite na Odoslať. Formulár a doklady v poradí riadkov prídu do Telegramu ako samostatné súbory. Chcete jeden archív? Pod správou ťuknite na „Poslať ZIP“. Účtovníctvu prepošlite súbory alebo ZIP."}
+  ],
+  previewSending:"Pripravujem koncept…", previewSent:"Koncept formulára je odoslaný do Telegramu",
+  privacy:"Všetky vaše doklady a tabuľky sú zašifrované. Kľúč je uložený iba vo vašom Telegrame a bez neho k nim nemá prístup nikto okrem vás. 30 dní po odoslaní vyúčtovania sa doklady zo servera natrvalo odstránia.",
+  keyMisT:"Kľúč sa nezhoduje", keyMisD:"Vaše údaje sú zašifrované kľúčom z vášho Telegramu, ten však teraz chýba alebo je iný (napríklad ste v inom účte). Bez pôvodného kľúča staré doklady nikto neotvorí. Ak ste v správnom účte, ťuknite na Skúsiť znova. Inak môžete začať odznova.",
+  keyReset:"Začať odznova", keyResetQ:"Vaše staré doklady a vyúčtovania sa natrvalo odstránia. Bez pôvodného kľúča sa aj tak nedajú otvoriť. Pokračovať?", keyStore:"Z Telegramu sa nepodarilo získať váš šifrovací kľúč. Skontrolujte pripojenie a skúste to znova.",
+  privacyShort:"Doklady a tabuľky sú zašifrované, otvoriť ich môžete iba vy", sheetLive:"aktualizuje sa priebežne", sheetPrivate:"vidíte ho iba vy", sheetXlsx:".xlsx do Telegramu",
+  inT:"Inštalovať aplikáciu", inD:"Ikona na ploche. Otvára sa ako bežná aplikácia, bez prehliadača.", inHide:"Skryť", inIosT:"Pridať na plochu",
+  inIos:["Ťuknite na Zdieľať ⎋ v prehliadači. Ak ho nevidíte, najprv ťuknite na ⋯ vpravo dole","Posuňte sa nižšie a vyberte „Pridať na plochu“. Ak tam nie je, ťuknite na „Zobraziť viac“","Ťuknite na Pridať. Ikona sa zobrazí na ploche"],
+  inMac:["Kliknite na tlačidlo Zdieľať ⎋ vpravo hore v okne Safari","Vyberte „Pridať do Docku…“","Kliknite na Pridať. Ikona Claim Form sa zobrazí v Docku v dolnej časti obrazovky a otvorí sa vo vlastnom okne ako bežná aplikácia"], inMacT:"Pridať do Docku",
+  inOther:["Otvorte ponuku prehliadača (⋮ alebo ⋯)","Vyberte „Inštalovať aplikáciu“ alebo „Pridať na plochu“"], inDone:"Aplikácia je nainštalovaná", inOk:"Rozumiem",
+  inHow:"Ako pridať aplikáciu na plochu", inTg:b=>"Otvorili ste odkaz v Telegrame alebo inej aplikácii? Najprv ho otvorte v prehliadači "+b+".", inNow:"Inštalovať", inLater:"Neskôr. Návod nájdete v profile",
+  inAnd:["Ťuknite na ⋮ vpravo hore v prehliadači","Vyberte „Pridať na plochu“ alebo „Inštalovať aplikáciu“","Potvrďte. Ikona sa zobrazí na ploche"],
+  auTag:"Z dokladov vyúčtovanie za minútu", auLogin:"Prihlásiť sa", auEmail:"E-mail", auPass:"Heslo", auPass2:"Zopakujte heslo", auName:"Meno a priezvisko (ako v banke)", auRemember:"Zapamätať si toto zariadenie", auNoAcc:"Ešte nemáte účet?", auCreate:"Vytvoriť účet", auForgot:"Zabudli ste heslo?", auHave:"Už máte účet?", auGetCode:"Získať kód",
+  auCodeSent:e=>"Na adresu "+e+" sme poslali 6-miestny kód. Pozrite sa aj do spamu.", auCode:"Kód z e-mailu", auNewPass:"Nové heslo", auSave:"Uložiť heslo", auResend:"Poslať kód znova", auResetT:"Nové heslo",
+  auResetW:"Vaše doklady a vyúčtovania sú zašifrované starým heslom. Po jeho obnovení sa už nebudú dať otvoriť a aplikácia vám ponúkne začať odznova. Odoslané vyúčtovania už máte vo svojich súboroch.",
+  auPassRule:"Aspoň 8 znakov", auPassMis:"Heslá sa nezhodujú", auCheck:"Overujem…", auPrivacy:"Heslo neopustí tento prehliadač. Doklady sú zašifrované kľúčom, ktorý sa dá odomknúť iba týmto heslom.",
+  auErr:{BAD_LOGIN:"Nesprávny e-mail alebo heslo", EMAIL_TAKEN:"Tento e-mail je už zaregistrovaný. Prihláste sa alebo si obnovte heslo", BAD_CODE:"Nesprávny kód", CODE_EXPIRED:"Platnosť kódu vypršala. Vyžiadajte si nový", TOO_MANY:"Príliš veľa pokusov. Počkajte 15 minút.", BAD_EMAIL:"Skontrolujte e-mail", RESET_IN_TELEGRAM:"Tento účet je prepojený s Telegramom. Nové heslo si nastavte v aplikácii v Telegrame: Profil → Webová verzia."},
+  pendingWeb:"Účet je vytvorený. Keď vám správca povolí prístup, dostanete e-mail.", acTitle:"Účet", acChange:"Zmeniť heslo", acOut:"Odhlásiť sa", acChanged:"Heslo je zmenené",
+  dlTitle:"Súbory vyúčtovania", dlZip:"Stiahnuť všetko (ZIP)", dlXlsx:"Formulár Excel", dlRecs:"Doklady", dlMail:"Poslať e-mailom", dlShare:"Zdieľať", dlMaking:"Pripravujem súbory…", dlHint:"Súbory sa pri každom stiahnutí vytvárajú nanovo a nikde sa neukladajú.", dlMailHint:"E-mail je otvorený. Priložte stiahnuté súbory (nájdete ich v priečinku Stiahnuté).",
+  sentWeb:"Vyúčtovanie je pripravené. Stiahnite si súbory alebo ich pošlite e-mailom.", dlKeep:"Po 30 dňoch sa doklady zo servera odstránia, preto si súbory uložte.", draftXlsx:"Stiahnuť koncept .xlsx", upS:"Nahrať doklady", dropHere:"Pustite súbory a prečítam doklady",
+  wbTitle:"Webová verzia", wbOff:"Otvorte si vyúčtovania aj v počítači: nastavte si e-mail a heslo.", wbOn:e=>"Zapnutá: "+e, wbSet:"Nastaviť e-mail a heslo", wbChange:"Zmeniť e-mail alebo heslo", wbDone:"Hotovo. Prihláste sa na webe týmto e-mailom a heslom", wbSite:"Web:",
+  inDrop:"Presuňte doklady sem", inDropD:"alebo kliknite a vyberte súbory, pokojne aj viac naraz. Aplikácia sama prečíta sumu, dátum a predajcu.", inHint:"Kliknite na doklad v zozname a tu uvidíte fotku a všetky polia.", inKeys:"Dvojklik alebo Enter: upraviť · ↑ ↓: ďalší doklad · Esc: zavrieť", inNoPhoto:"Tento doklad nemá fotku", inEdit:"Upraviť", inPhoto:"Fotka dokladu", inRow:n=>`Doklad ${n}`
+};
 /* locale for numbers and dates */
-const LOC = () => ({ru:"ru-RU",uk:"uk-UA"})[S.lang] || "en-GB";
+const LOC = () => ({ru:"ru-RU",uk:"uk-UA",sk:"sk-SK"})[S.lang] || "en-GB";
 
 const IC = {
   archive: I('<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/>'),
@@ -1570,14 +1675,15 @@ function step2(m){
   m.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{haptic();set("class",b.dataset.cls)});
   m.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>{haptic();set("expense_type",b.dataset.et)});
   m.querySelectorAll("[data-tpl]").forEach(b=>b.onclick=()=>keepScroll(()=>{ const x=S.templates.find(y=>y.id===b.dataset.tpl); if(x.program) d._progBy="user"; ["gl","program","class","expense_type","department"].forEach(k=>{if(x[k])d[k]=x[k]}); if(x.purpose&&!d.purpose)d.purpose=x.purpose; if(x.vendor&&!d.vendor)d.vendor=x.vendor; haptic("success"); applyRules(d); }));
-  $("#fPurpose").addEventListener("input",e=>{ d.purpose=e.target.value; $("#polish").disabled=!d.purpose; });
-  $("#polish").onclick=async()=>{ const b=$("#polish"); b.disabled=true; b.innerHTML=`<span class="spin"></span>`; try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); d.purpose=j.text; }catch(e){toast(e.message)} keepScroll(()=>{}); };
+  $("#fPurpose").addEventListener("input",e=>{ d.purpose=e.target.value; d._typedSk=S.lang==="sk"; $("#polish").disabled=!d.purpose; });
+  $("#polish").onclick=async()=>{ const b=$("#polish"); b.disabled=true; b.innerHTML=`<span class="spin"></span>`; try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); d.purpose=j.text; d._typedSk=false; }catch(e){toast(e.message)} keepScroll(()=>{}); };
   $("#fDept").onchange=e=>set("department",e.target.value);
   setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:t.next,onClick:async()=>{ const miss=missing2(d);
     if(miss.length){ S.showMiss=true; haptic("error"); render(); const q=$(`[data-q="${miss[0][0]}"]`); if(q) try{ q.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} return; }
     S.showMiss=false;
-    if(hasCyr(d.purpose)){ setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:`<span class="spin"></span> ${t.translating}`,disabled:true,onClick:()=>{}}});
-      try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); if(j.text && !hasCyr(j.text)){ d.note = d.note || d.purpose; d.purpose=j.text; toast(t.translated); } }catch(e){}
+    /* Slovak has no Cyrillic to detect: whatever was typed by hand in Slovak mode goes through the translator once */
+    if(hasCyr(d.purpose) || (S.lang==="sk" && d._typedSk)){ setDock({k:d.vendor||t.photoTitle,v:dockAmount(),cta:{html:`<span class="spin"></span> ${t.translating}`,disabled:true,onClick:()=>{}}});
+      try{ const j=await api("polish",{text:d.purpose,context:{vendor:d.vendor,gl:d.gl,expense_type:d.expense_type,items:d.note}}); if(j.text && !hasCyr(j.text)){ d._typedSk=false; d.note = d.note || d.purpose; d.purpose=j.text; toast(t.translated); } }catch(e){}
     }
     if(S.returnTo4 && d.rate>0){ S.returnTo4=false; S.step=4; render(); window.scrollTo(0,0); return; }
     S.step=3; render(); window.scrollTo(0,0); fetchRate(); }}});
@@ -2141,10 +2247,11 @@ Object.assign(TX.uk,{ auTag:"Чеки → claim-форма за хвилину",
 
 const WEB_URL="ernoxq.github.io/claimformapp";
 const DESKTOP = WEB && !matchMedia("(pointer:coarse)").matches;
-if(DESKTOP) ["ru","en","uk"].forEach(l=>TX[l].snapShort=TX[l].upS);
+if(DESKTOP) ["ru","en","uk","sk"].forEach(l=>TX[l].snapShort=TX[l].upS);
 if(DESKTOP){ TX.ru.emptyList="Пока нет чеков. Загрузите первый или перетащите файлы в окно — приложение само прочитает сумму, дату и продавца.";
   TX.en.emptyList="No receipts yet. Upload the first one or drag files into the window — the app reads the amount, date and vendor itself.";
-  TX.uk.emptyList="Поки немає чеків. Завантажте перший або перетягніть файли у вікно — застосунок сам прочитає суму, дату й продавця."; }   // on a computer the main button opens the file picker
+  TX.uk.emptyList="Поки немає чеків. Завантажте перший або перетягніть файли у вікно — застосунок сам прочитає суму, дату й продавця.";
+  TX.sk.emptyList="Zatiaľ tu nie sú žiadne doklady. Nahrajte prvý alebo presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu."; }   // on a computer the main button opens the file picker
 
 
 /* ---------- Mac / desktop: phone column + receipt panel on the right (variant C) ----------
@@ -2443,10 +2550,15 @@ if(WEB){
     uk:{priv:"Ваші чеки й форми зашифровані. Ключ до них відкривається лише вашим паролем — адміністратор і власник сервера їх не бачать. Через 30 днів після надсилання форми чеки видаляються з сервера назавжди.",
       forms:"Усі чеки збираються в claim-форму — справжню таблицю за офіційним шаблоном. Її можна переглянути або завантажити чернеткою будь-коли.",
       send:"Коли всі чеки зібрані, відкрийте форму й натисніть «Надіслати». З’являться кнопки: завантажити все одним ZIP, окремо Excel-форму й чеки або одразу надіслати поштою.",
-      snap:["Завантажте чек","Виберіть фото, скриншот або PDF чека — або просто перетягніть файли у вікно. Застосунок сам прочитає суму, дату й продавця."]}};
+      snap:["Завантажте чек","Виберіть фото, скриншот або PDF чека — або просто перетягніть файли у вікно. Застосунок сам прочитає суму, дату й продавця."]},
+    sk:{priv:"Vaše doklady a vyúčtovania sú zašifrované. Kľúč k nim odomkne iba vaše heslo, správca ani majiteľ servera ich nevidia. 30 dní po odoslaní vyúčtovania sa doklady zo servera natrvalo odstránia.",
+      forms:"Doklady sa zbierajú do vyúčtovania (claim form), skutočnej tabuľky podľa oficiálnej šablóny. Kedykoľvek si ju môžete pozrieť alebo stiahnuť ako koncept.",
+      send:"Keď máte všetky doklady, otvorte vyúčtovanie a ťuknite na Odoslať. Potom si stiahnite všetko v jednom ZIP súbore, samostatne formulár Excel a doklady, alebo ich hneď pošlite e-mailom.",
+      snap:["Nahrajte doklad","Vyberte fotku, snímku obrazovky alebo PDF dokladu, prípadne presuňte súbory do okna. Aplikácia sama prečíta sumu, dátum a predajcu."]}};
   const KM={ru:"Ваши чеки зашифрованы другим ключом — например, пароль сбросили на другом устройстве. Старые чеки открыть нельзя: их не может открыть никто. Войдите с новым паролем или начните заново.",
     en:"Your receipts are locked with a different key — for example, the password was reset on another device. The old receipts can't be opened by anyone. Sign in with the new password or start fresh.",
-    uk:"Ваші чеки зашифровані іншим ключем — наприклад, пароль скинули на іншому пристрої. Старі чеки не може відкрити ніхто. Увійдіть з новим паролем або почніть заново."};
+    uk:"Ваші чеки зашифровані іншим ключем — наприклад, пароль скинули на іншому пристрої. Старі чеки не може відкрити ніхто. Увійдіть з новим паролем або почніть заново.",
+    sk:"Vaše doklady sú zašifrované iným kľúčom, napríklad preto, že heslo bolo obnovené na inom zariadení. Staré doklady už nikto neotvorí. Prihláste sa novým heslom alebo začnite odznova."};
   Object.keys(KM).forEach(l=>{ if(TX[l]) TX[l].keyMisD=KM[l]; });
   Object.keys(W).forEach(l=>{ const X=TX[l], w=W[l]; if(!X) return; X.privacy=w.priv; X.formsInfo=w.priv.split(". ")[0]+".";
     X.guide=(X.guide||[]).map((g,i)=> i===0&&g.sel==="" ? Object.assign({},g,{p:w.priv}) : g.sel==="#hForms" ? Object.assign({},g,{p:w.forms}) : g.sel===".hero" ? Object.assign({},g,{p:w.send})
@@ -2599,7 +2711,7 @@ async function boot(){
   }
 }
 /* All app languages in one place: adding a language = one line here + its texts in TX */
-const LANGS=[{id:"ru",code:"RU",name:"Русский",en:"Russian"},{id:"uk",code:"UA",name:"Українська",en:"Ukrainian"},{id:"en",code:"EN",name:"English",en:"English"}];
+const LANGS=[{id:"ru",code:"RU",name:"Русский",en:"Russian"},{id:"uk",code:"UA",name:"Українська",en:"Ukrainian"},{id:"en",code:"EN",name:"English",en:"English"},{id:"sk",code:"SK",name:"Slovenčina",en:"Slovak"}];
 function openLangPicker(){
   closeChooser();
   const el=document.createElement("div"); el.className="chooser"; el.id="chooser";
@@ -2664,7 +2776,7 @@ if(tg){
   tgColors();
   tg.BackButton.onClick(()=>{ if($("#chooser")){ closeChooser(); return; } if(BACK) BACK(); });
 }
-S.lang = load("lang", (()=>{ const lc=(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code)||""; return lc==="en"?"en":lc==="uk"?"uk":"ru"; })());
+S.lang = load("lang", (()=>{ const lc=(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code)||(WEB && /^sk\b/i.test(navigator.language||"")?"sk":""); return lc==="en"?"en":lc==="uk"?"uk":lc==="sk"?"sk":"ru"; })());
 if(!TX[S.lang]) S.lang="ru";
 S.screen = "pending"; render(); $("#main").innerHTML=`<div class="empty"><span class="spin"></span></div>`; setDock(null);
 boot();
