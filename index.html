@@ -2001,7 +2001,7 @@ function vProfile(m){
 /* "Add to Home Screen" (Telegram 8.0+): the shortcut uses the bot's avatar */
 function homeScreenOffer(){
   const box=$("#homeBox"), t=T();
-  if(box && canInstall()){ box.innerHTML=installCard("profile"); wireInstall(box); return; }
+  if(box && WEB && !STANDALONE){ box.innerHTML=installCard("profile"); box.querySelector("[data-install]").onclick=()=>{ haptic(); showInstall(); }; return; }
   if(!box || !tg || !tg.addToHomeScreen || !tg.checkHomeScreenStatus) return;
   try{ tg.checkHomeScreenStatus(st=>{ if(st==="unsupported" || !$("#homeBox")) return;
     $("#homeBox").innerHTML = st==="added" ? `<div class="note info">${t.homeAdded}</div>`
@@ -2028,36 +2028,52 @@ function vError(m){ const t=T(); setHeader("",null);
    iPhone / iPad: Apple lets no site install itself → the button shows the two taps in Safari.
    Mac Safari: File → Add to Dock. Telegram has its own "Add to Home Screen" (homeScreenOffer). */
 Object.assign(TX.ru,{ inT:"Установить приложение", inD:"Иконка на экране — открывается как обычное приложение, без браузера.", inHide:"Скрыть",
-  inIosT:"Добавить на экран «Домой»", inIos:["Нажмите «Поделиться» ⎋ — внизу экрана в Safari или вверху справа в Chrome","Пролистайте и выберите «На экран „Домой“»","Нажмите «Добавить» — иконка появится на экране"],
+  inIosT:"Добавить на экран «Домой»", inIos:["Нажмите «Поделиться» ⎋ в браузере. Если её не видно, сначала нажмите ⋯ внизу справа","Пролистайте вниз и выберите «На экран „Домой“». Если пункта нет, нажмите «Ещё»","Нажмите «Добавить». Иконка появится на экране"],
   inMac:["Нажмите кнопку «Поделиться» ⎋ справа вверху в окне Safari","Выберите «Добавить в Dock…»","Нажмите «Добавить» — иконка Claim Form появится в Dock внизу экрана и откроется своим окном, как обычная программа"], inMacT:"Добавить в Dock", inOther:["Откройте меню браузера (⋮ или ⋯)","Выберите «Установить приложение» или «Добавить на главный экран»"], inDone:"Приложение установлено", inOk:"Понятно" });
 Object.assign(TX.en,{ inT:"Install the app", inD:"An icon on your screen — opens like a normal app, without the browser.", inHide:"Hide",
-  inIosT:"Add to Home Screen", inIos:["Tap Share ⎋ — at the bottom in Safari, top right in Chrome","Scroll and choose “Add to Home Screen”","Tap Add — the icon appears on your screen"],
+  inIosT:"Add to Home Screen", inIos:["Tap Share ⎋ in the browser. If you don’t see it, tap ⋯ at the bottom right first","Scroll down and choose “Add to Home Screen”. If it’s not there, tap “View More”","Tap Add. The icon appears on your screen"],
   inMac:["Click the Share button ⎋ at the top right of the Safari window","Choose “Add to Dock…”","Click Add — the Claim Form icon appears in the Dock at the bottom of the screen and opens in its own window, like a normal app"], inMacT:"Add to Dock", inOther:["Open the browser menu (⋮ or ⋯)","Choose “Install app” or “Add to Home screen”"], inDone:"The app is installed", inOk:"Got it" });
 Object.assign(TX.uk,{ inT:"Встановити застосунок", inD:"Іконка на екрані — відкривається як звичайний застосунок, без браузера.", inHide:"Сховати",
-  inIosT:"Додати на екран «Додому»", inIos:["Натисніть «Поділитися» ⎋ — внизу екрана в Safari або вгорі праворуч у Chrome","Прогорніть і виберіть «На екран „Додому“»","Натисніть «Додати» — іконка з’явиться на екрані"],
+  inIosT:"Додати на екран «Додому»", inIos:["Натисніть «Поділитися» ⎋ у браузері. Якщо її не видно, спершу натисніть ⋯ внизу праворуч","Прогорніть униз і виберіть «На екран „Додому“». Якщо пункту немає, натисніть «Ще»","Натисніть «Додати». Іконка з’явиться на екрані"],
   inMac:["Натисніть кнопку «Поділитися» ⎋ праворуч угорі у вікні Safari","Виберіть «Додати в Dock…»","Натисніть «Додати» — іконка Claim Form з’явиться в Dock унизу екрана й відкриватиметься своїм вікном, як звичайна програма"], inMacT:"Додати в Dock", inOther:["Відкрийте меню браузера (⋮ або ⋯)","Виберіть «Встановити застосунок» або «Додати на головний екран»"], inDone:"Застосунок встановлено", inOk:"Зрозуміло" });
+
+Object.assign(TX.ru,{ inHow:"Как добавить на экран «Домой»", inTg:b=>"Открыли ссылку внутри Telegram или другого приложения? Сначала откройте её в "+b+".", inNow:"Установить", inLater:"Позже. Инструкция есть в профиле",
+  inAnd:["Нажмите ⋮ вверху справа в браузере","Выберите «Добавить на главный экран» или «Установить приложение»","Подтвердите. Иконка появится на экране"] });
+Object.assign(TX.en,{ inHow:"How to add to Home Screen", inTg:b=>"Opened the link inside Telegram or another app? Open it in "+b+" first.", inNow:"Install", inLater:"Later. You can find this in your profile",
+  inAnd:["Tap ⋮ at the top right of the browser","Choose “Add to Home screen” or “Install app”","Confirm. The icon appears on your screen"] });
+Object.assign(TX.uk,{ inHow:"Як додати на екран «Додому»", inTg:b=>"Відкрили посилання всередині Telegram чи іншого застосунку? Спершу відкрийте його в "+b+".", inNow:"Встановити", inLater:"Пізніше. Інструкція є в профілі",
+  inAnd:["Натисніть ⋮ угорі праворуч у браузері","Виберіть «Додати на головний екран» або «Встановити застосунок»","Підтвердьте. Іконка з’явиться на екрані"] });
 
 const STANDALONE = (()=>{ try{ return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone===true; }catch(e){ return false; } })();
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1);
 const MAC_SAFARI = !IOS && /Macintosh/.test(navigator.userAgent) && /Version\/(1[7-9]|[2-9]\d)/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Firefox/.test(navigator.userAgent);
+const AND_WEB = /Android/.test(navigator.userAgent);
 let INSTALL_EVT=null;
 addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); INSTALL_EVT=e; refreshInstall(); });
 addEventListener("appinstalled",()=>{ INSTALL_EVT=null; store("installed",true); toast(T().inDone); refreshInstall(); });
-function canInstall(){ return WEB && !STANDALONE && !load("installed",false) && (!!INSTALL_EVT || IOS || MAC_SAFARI); }
-async function doInstall(){
-  haptic();
-  if(INSTALL_EVT){ const e=INSTALL_EVT; INSTALL_EVT=null; try{ e.prompt(); const r=await e.userChoice; if(r && r.outcome==="accepted") store("installed",true); }catch(x){} refreshInstall(); return; }
-  const t=T(), steps=IOS?t.inIos:MAC_SAFARI?t.inMac:t.inOther;
+function canInstall(){ return WEB && !STANDALONE && !load("installed",false) && (!!INSTALL_EVT || IOS || MAC_SAFARI || AND_WEB); }
+async function nativeInstall(){
+  if(INSTALL_EVT){ const e=INSTALL_EVT; INSTALL_EVT=null; try{ e.prompt(); const r=await e.userChoice; if(r && r.outcome==="accepted") store("installed",true); }catch(x){} refreshInstall(); }
+}
+function doInstall(){ haptic(); if(INSTALL_EVT) return nativeInstall(); showInstall(); }
+/* the explanation itself: from the profile button, the cards, and once by itself on the first visit from a phone */
+function showInstall(first){
+  const t=T(), phone=IOS||AND_WEB, steps=IOS?t.inIos:MAC_SAFARI?t.inMac:AND_WEB?t.inAnd:t.inOther;
   closeChooser();
   const el=document.createElement("div"); el.className="chooser"; el.id="chooser";
   el.innerHTML=`<div class="backdrop" data-x="1"></div><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="grab"></div>
-    <div class="in-head"><img src="icons/apple-touch-icon.png" alt="" width="56" height="56"><div><h2 id="inT">${IOS?t.inIosT:MAC_SAFARI?t.inMacT:t.inT}</h2><span class="muted small">${t.inD}</span></div></div>
+    <div class="in-head"><img src="icons/apple-touch-icon.png" alt="" width="56" height="56"><div><h2 id="inT">${phone?t.inIosT:MAC_SAFARI?t.inMacT:t.inT}</h2><span class="muted small">${t.inD}</span></div></div>
     ${MAC_SAFARI?`<div class="in-pic" aria-hidden="true"><div class="in-bar"><span class="in-url">ernoxq.github.io</span><span class="in-btn hl">${SHARE_IC}</span><span class="in-btn">＋</span></div>
       <div class="in-menu"><span>Mail</span><span>Messages</span><span class="on">${esc(t.inMacT)}…</span></div></div>`:""}
     <ol class="in-steps">${steps.map(s=>`<li>${esc(s).replace("⎋",IOS||MAC_SAFARI?`<span class="in-share" aria-label="Share">${SHARE_IC}</span>`:"")}</li>`).join("")}</ol>
-    <button type="button" class="btn block" id="inOk">${t.inOk}</button></div>`;
+    ${phone?`<div class="note info small">${t.inTg(IOS?"Safari":"Chrome")}</div>`:""}
+    ${INSTALL_EVT?`<button type="button" class="btn block" id="inNow">${t.inNow}</button>`:""}
+    <button type="button" class="btn ${INSTALL_EVT?"light ":""}block" id="inOk">${t.inOk}</button>
+    ${first?`<button type="button" class="linkbtn" id="inLater" style="align-self:center">${t.inLater}</button>`:""}</div>`;
   document.body.appendChild(el);
   el.querySelector("[data-x]").onclick=closeChooser; el.querySelector("#inOk").onclick=closeChooser;
+  const nw=el.querySelector("#inNow"); if(nw) nw.onclick=()=>{ closeChooser(); nativeInstall(); };
+  const lt=el.querySelector("#inLater"); if(lt) lt.onclick=closeChooser;
 }
 const SHARE_IC=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>`;
 /* a card on the home screen (until hidden), a button on the sign-in screen and in the profile */
@@ -2065,10 +2081,20 @@ function installCard(where){
   const t=T();
   if(where==="home") return `<div class="card in-card" id="inCard"><img src="icons/apple-touch-icon.png" alt="" width="48" height="48"><div class="grow"><b>${t.inT}</b><span class="muted small">${t.inD}</span></div>
     <div class="in-acts"><button type="button" class="btn" data-install="1">${IOS?t.inIosT.split(" ")[0]:t.inT.split(" ")[0]}</button><button type="button" class="round in-x" id="inHide" aria-label="${t.inHide}">${IC.close}</button></div></div>`;
-  return `<button type="button" class="btn light block" data-install="1"><img src="icons/apple-touch-icon.png" alt="" width="22" height="22" style="border-radius:6px"> ${IOS?t.inIosT:t.inT}</button>`;
+  return `<button type="button" class="btn light block" data-install="1"><img src="icons/apple-touch-icon.png" alt="" width="22" height="22" style="border-radius:6px"> ${where==="profile"&&(IOS||AND_WEB)?t.inHow:IOS?t.inIosT:t.inT}</button>`;
 }
 function wireInstall(root){ (root||document).querySelectorAll("[data-install]").forEach(b=>b.onclick=doInstall);
   const h=(root||document).querySelector("#inHide"); if(h) h.onclick=()=>{ store("installHidden",true); const c=$("#inCard"); if(c) c.remove(); }; }
+/* first visit from a phone: show the explanation once, when nothing else is open (after the first-run guide, never while typing) */
+if(WEB && !STANDALONE && (IOS||AND_WEB) && !load("installTip",false)){
+  const tip=setInterval(()=>{
+    if(!canInstall()){ clearInterval(tip); return; }
+    const a=document.activeElement, guideOk=load("guideDone",false) || (S.user && S.user.guide_seen);
+    if(document.hidden || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || $("#chooser,.sheetv,.viewer,.sentov,.guide")) return;
+    if(S.screen==="auth" ? (S.auth && S.auth.step===2) : !(S.screen==="home" && guideOk)) return;
+    clearInterval(tip); store("installTip",true); showInstall(true);
+  },1200);
+}
 function refreshInstall(){ if(["home","auth","profile"].includes(S.screen) && !$(".chooser,.sheetv,.viewer,.sentov,.guide")) render(); }
 
 /* ===================== WEB VERSION (normal browser, outside Telegram) =====================
